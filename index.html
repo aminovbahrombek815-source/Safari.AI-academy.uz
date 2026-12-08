@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <title>Safari AI Academy — Telegram Bot va Sun'iy Intellekt</title>
   <style>
     :root {
@@ -28,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* Darsga xalaqit bermaydigan qor */
     #snow-layer {
       position: fixed;
       inset: 0;
@@ -50,7 +50,6 @@
       100% { transform: translateY(105vh) translateX(-10px) rotate(360deg); }
     }
 
-    /* Yuqori panel */
     header {
       position: sticky;
       top: 0;
@@ -140,7 +139,6 @@
       font-weight: 800;
     }
 
-    /* Asosiy tartib */
     .container {
       max-width: 1240px;
       margin: 0 auto;
@@ -180,7 +178,6 @@
     .btn-danger { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
     .btn-freeze { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
 
-    /* Kurslar va vazifalar */
     .course-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -225,7 +222,6 @@
       white-space: nowrap;
     }
 
-    /* Streak va reyting */
     .streak-ring {
       width: 124px;
       height: 124px;
@@ -250,7 +246,6 @@
       flex-wrap: wrap;
     }
 
-    /* Form elementlari */
     .field { margin-bottom: 12px; }
     .field label {
       display: block;
@@ -280,7 +275,6 @@
     .st-frozen { background: #dbeafe; color: var(--blue); }
     .st-blocked { background: #fee2e2; color: var(--red); }
 
-    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -300,7 +294,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Mentor suhbati */
     .mentor-btn {
       position: fixed;
       right: 22px;
@@ -358,7 +351,6 @@
 </head>
 <body>
 
-  <!-- Darsga xalaqit bermaydigan qor -->
   <div id="snow-layer" aria-hidden="true"></div>
 
   <header>
@@ -388,7 +380,6 @@
     </div>
   </header>
 
-  <!-- PIN MODAL -->
   <div class="modal-bg" id="pinModal">
     <div class="modal-card">
       <h3 style="margin-bottom:6px;">Administrator kirishi</h3>
@@ -408,7 +399,6 @@
     </div>
   </div>
 
-  <!-- 1. KIRISH / O'QUVCHI TANLASH -->
   <section class="container" id="view-login" style="display:none; max-width:520px;">
     <div class="card">
       <h2 style="margin-bottom:6px;">Shaxsiy kabinetga kirish</h2>
@@ -433,7 +423,6 @@
     </div>
   </section>
 
-  <!-- 2. BOSH SAHIFA -->
   <main class="container grid-2" id="view-dashboard">
     <div class="stack">
       <div class="card">
@@ -481,7 +470,6 @@
     </div>
   </main>
 
-  <!-- 3. DARSLAR RO'YXATI (VIDEO, TEST, AMALIYOT, HUJJAT) -->
   <section class="container" id="view-lessons" style="display:none; max-width:960px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -493,7 +481,6 @@
     <div id="lessonsList"></div>
   </section>
 
-  <!-- 4. DARSNI KO'RISH, VIDEO, HUJJAT VA TEST -->
   <section class="container" id="view-player" style="display:none; max-width:920px;">
     <div style="margin-bottom:12px;">
       <button class="btn btn-outline" onclick="openTab('lessons')">← Darslarga qaytish</button>
@@ -501,7 +488,6 @@
     <div class="card" id="playerBox"></div>
   </section>
 
-  <!-- 5. VIDEO, TEST, AMALIYOT VA HUJJAT QO'SHISH -->
   <section class="container" id="view-studio" style="display:none; max-width:740px;">
     <div class="card">
       <h2 style="margin-bottom:6px;">Dars, Video, Test, Amaliyot va Hujjat qo‘shish</h2>
@@ -549,7 +535,6 @@
     </div>
   </section>
 
-  <!-- 6. ADMINISTRATOR PANELI: O'QUVCHILAR, FREEZE, BLOKLASH, O'CHIRISH -->
   <section class="container" id="view-admin" style="display:none; max-width:960px;">
     <div class="card" style="margin-bottom:18px;">
       <h2 style="margin-bottom:6px;">Administrator paneli — O‘quvchilarni boshqarish</h2>
@@ -575,7 +560,6 @@
     </div>
   </section>
 
-  <!-- 7. REYTING -->
   <section class="container" id="view-leaderboard" style="display:none; max-width:860px;">
     <div class="card">
       <h2 style="margin-bottom:6px;">O‘quvchilar reytingi</h2>
@@ -586,7 +570,6 @@
     </div>
   </section>
 
-  <!-- MENTOR YORDAMI -->
   <button class="mentor-btn" onclick="toggleMentor()">💬 Mentor yordami</button>
   <div class="mentor-panel" id="mentorPanel">
     <div class="mentor-head">
@@ -1151,7 +1134,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Darsga xalaqit bermaydigan qor
     (function initSnow() {
       const layer = document.getElementById("snow-layer");
       for (let i = 0; i < 20; i++) {
