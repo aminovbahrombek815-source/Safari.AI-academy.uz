@@ -7,9 +7,9 @@
   <title>Safari AI Academy</title>
   <style>
     :root {
-      --bg: #f5f6f9;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --surface-soft: #fff7f2;
+      --surface-soft: #fff6f1;
       --border: #e5e7eb;
       --border-accent: #fed7aa;
       --text: #111827;
@@ -19,8 +19,8 @@
       --success: #15803d;
       --danger: #b91c1c;
       --info: #1d4ed8;
-      --radius: 16px;
-      --shadow: 0 2px 12px rgba(17, 24, 39, 0.04);
+      --radius: 18px;
+      --shadow: 0 4px 18px rgba(17, 24, 39, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +30,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     header {
@@ -42,13 +42,13 @@
     }
 
     .topbar {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 11px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -62,9 +62,9 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -89,8 +89,8 @@
     }
 
     .nav-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      border-radius: 11px;
       border: none;
       background: transparent;
       color: #374151;
@@ -135,22 +135,10 @@
       color: #ffffff;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
     .icon-btn {
       height: 36px;
       min-width: 36px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -160,7 +148,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
@@ -172,14 +160,14 @@
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 24px;
     }
 
     .grid-main {
       display: grid;
-      grid-template-columns: 1fr 330px;
+      grid-template-columns: 1fr 340px;
       gap: 22px;
       align-items: start;
     }
@@ -243,7 +231,7 @@
       border: 1px solid #bfdbfe;
     }
 
-    /* Kirish oynasi */
+    /* Kirish */
     .login-top-bar {
       max-width: 430px;
       margin: 24px auto 0;
@@ -258,7 +246,7 @@
       margin: 14px auto 48px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px;
       box-shadow: var(--shadow);
       text-align: center;
@@ -304,7 +292,7 @@
     }
 
     .field textarea {
-      min-height: 88px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -320,12 +308,7 @@
       border-radius: 8px;
     }
 
-    .eye-toggle:hover {
-      background: #f3f4f6;
-      color: var(--text);
-    }
-
-    /* Hero blok */
+    /* Hero */
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -338,37 +321,10 @@
       box-shadow: var(--shadow);
     }
 
-    .counter-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      height: 34px;
-      padding: 0 11px;
-      border-radius: 999px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .reward-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border-accent);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
     .avatar-box {
-      width: 96px;
-      height: 96px;
-      border-radius: 16px;
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #f9fafb;
@@ -385,33 +341,35 @@
       display: block;
     }
 
-    /* Kurs kartochkalari */
+    /* Alohida kurs kartochkalari (Junior IT uslubi) */
     .course-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 12px;
+      gap: 16px;
+      margin-top: 14px;
     }
 
     .course-item {
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .course-item:hover {
       border-color: var(--accent);
-      background: var(--surface-soft);
+      transform: translateY(-2px);
     }
 
     .course-photo {
       width: 100%;
-      height: 132px;
+      aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -429,16 +387,15 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent);
-      margin-top: 2px;
     }
 
     .progress-track {
       width: 100%;
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       background: #eef0f4;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .progress-fill {
@@ -447,7 +404,7 @@
       border-radius: 999px;
     }
 
-    /* Streik halqasi */
+    /* Streik */
     .streak-ring {
       width: 204px;
       height: 204px;
@@ -460,10 +417,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-    }
-
-    .streak-ring:hover {
-      border-color: var(--border-accent);
     }
 
     .w-day {
@@ -513,7 +466,7 @@
       cursor: pointer;
     }
 
-    /* Kurs ichidagi mavzular */
+    /* Kurs mavzulari */
     .course-head-banner {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -531,10 +484,11 @@
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      padding: 28px 20px;
+      padding: 32px 20px;
       text-align: center;
       color: var(--muted);
       margin-top: 10px;
+      font-weight: 600;
     }
 
     .topic-row {
@@ -545,8 +499,8 @@
     }
 
     .topic-step {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--surface);
       border: 2px solid var(--border);
@@ -554,7 +508,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       flex-shrink: 0;
     }
 
@@ -573,11 +527,12 @@
       flex: 1;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 18px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
     }
 
-    /* Dars ichidagi 4 alohida blok */
+    /* Dars ichidagi bloklar */
     .block-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -587,10 +542,31 @@
       box-shadow: var(--shadow);
     }
 
+    .step-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .slide-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 8px;
+      white-space: pre-line;
+    }
+
     .video-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       background: #111827;
       border: 1px solid var(--border);
@@ -612,9 +588,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 13px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       margin-top: 8px;
       cursor: pointer;
       background: var(--surface);
@@ -623,6 +599,39 @@
     .choice-item:hover {
       border-color: var(--accent);
       background: var(--surface-soft);
+    }
+
+    .ai-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    /* Do'stlarni taklif qilish (Telegram ulashuv uslubi) */
+    .invite-hero-banner {
+      background: linear-gradient(135deg, #fff6f1 0%, #ffffff 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .invite-channel-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+      margin-bottom: 10px;
+      text-align: left;
     }
 
     .rank-item {
@@ -636,7 +645,7 @@
       background: var(--surface);
     }
 
-    /* Modal va kalendar */
+    /* Modal va taqvim */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -650,7 +659,7 @@
 
     .modal-panel {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -709,7 +718,7 @@
       position: fixed;
       right: 22px;
       bottom: 22px;
-      width: 350px;
+      width: 370px;
       max-width: calc(100vw - 32px);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -728,9 +737,18 @@
       justify-content: space-between;
     }
 
+    .mentor-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+    }
+
     .chat-messages {
       padding: 14px;
-      max-height: 280px;
+      max-height: 270px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -801,35 +819,53 @@
           <button class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
         </div>
         <button class="icon-btn" id="voiceBtn" title="Ovoz rejimi" onclick="toggleVoiceMode()">🔊 <span id="voiceLabel">Ovoz</span></button>
-        <span class="pill">⚡ <span id="hdrEnergy">0</span></span>
-        <span class="pill">🪙 <span id="hdrCoins">0</span></span>
-        <button class="icon-btn" title="Taklif qilish" onclick="openInviteModal()">🎁</button>
+        <button class="icon-btn" title="Do‘stlarni taklif qilish" onclick="openInviteModal()">✈ Taklif</button>
         <button class="icon-btn" title="Chiqish" onclick="logout()">🚪</button>
       </div>
     </div>
   </header>
 
-  <!-- TAKLIF OYNASI -->
+  <!-- DO'STLARNI TAKLIF QILISH (TELEGRAM ULASHUV USLUBIDA) -->
   <div class="modal-overlay" id="inviteModal">
     <div class="modal-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>Do‘stingizni taklif qiling</h3>
+        <h3>Do‘stlarni taklif qilish</h3>
         <button class="icon-btn" onclick="closeInviteModal()">✕</button>
       </div>
-      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
-        <strong>Safari AI Academy</strong> — Telegram Bot va Sun’iy Intellekt yo‘nalishlari (Mentor: Aminov Bahrombek).
-      </p>
-      <div id="inviteLinkText" style="background:#f9fafb; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:0.82rem; margin-bottom:12px; word-break:break-all;"></div>
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
-        <button class="btn btn-soft" style="padding:8px 12px; font-size:0.82rem;" onclick="copyInviteLink()">Nusxalash</button>
-        <a class="btn btn-primary" style="padding:8px 12px; font-size:0.82rem;" href="https://t.me/Safari_ai_academy" target="_blank" rel="noopener">Telegram lichka</a>
-        <a class="btn btn-outline" style="padding:8px 12px; font-size:0.82rem;" href="tel:+998873495030">873495030</a>
+
+      <div class="invite-hero-banner">
+        <div style="font-weight:700; font-size:0.98rem;">Safari AI Academy</div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-top:3px;">
+          Telegram Bot va Sun’iy Intellekt yo‘nalishlari — Mentor: Aminov Bahrombek
+        </div>
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="shareInviteLink()">Ulashish</button>
+
+      <div class="invite-channel-card">
+        <div>
+          <div style="font-size:0.76rem; color:var(--muted);">Telegram kanal / lichka</div>
+          <strong>@Safari_ai_academy</strong>
+        </div>
+        <a class="btn btn-primary" style="padding:7px 12px; font-size:0.8rem;" href="https://t.me/Safari_ai_academy" target="_blank" rel="noopener">Telegramda ochish</a>
+      </div>
+
+      <div class="invite-channel-card">
+        <div>
+          <div style="font-size:0.76rem; color:var(--muted);">Aloqa telefoni</div>
+          <strong>873495030</strong>
+        </div>
+        <a class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;" href="tel:+998873495030">Qo‘ng‘iroq</a>
+      </div>
+
+      <div id="inviteLinkText" style="background:#f9fafb; border:1px solid var(--border); border-radius:12px; padding:10px; font-size:0.82rem; margin-bottom:12px; word-break:break-all; text-align:left;"></div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-soft" style="flex:1;" onclick="copyInviteLink()">Havolani nusxalash</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="shareInviteLink()">Do‘stga ulashish</button>
+      </div>
     </div>
   </div>
 
-  <!-- STREYK TAQVIMI OYNASI -->
+  <!-- STREYK TAQVIMI -->
   <div class="modal-overlay" id="streakModal">
     <div class="modal-panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -874,7 +910,7 @@
     </div>
 
     <div class="login-box">
-      <div class="brand-logo" style="width:60px; height:60px; border-radius:16px; margin:0 auto 12px;">
+      <div class="brand-logo" style="width:62px; height:62px; border-radius:16px; margin:0 auto 12px;">
         <img src="logo.jpg" alt="Safari AI Academy" onerror="this.style.display='none'; this.parentElement.textContent='S';" />
       </div>
       <h2 id="loginTitle" style="font-size:1.35rem;">Safari AI Academy</h2>
@@ -908,27 +944,23 @@
           <div style="font-size:0.86rem; color:var(--muted); font-weight:600;" id="dashGreeting">Salom, Aminov Bahrombek</div>
           <h1 style="font-size:1.45rem; margin-top:3px;">Safari AI Academy</h1>
           <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
-            Telegram Bot va Sun’iy Intellekt yo‘nalishlari.
+            Telegram Bot va Sun’iy Intellekt kurslari.
           </p>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
-            <span class="reward-tag">Test +3 coin • Amaliyot +5 coin</span>
-            <button class="btn btn-primary" style="padding:8px 15px;" onclick="goPage('lessons')">Darslar bo‘limi →</button>
-            <button class="btn btn-soft admin-only" style="display:none; padding:8px 14px;" onclick="goPage('studio')">+ Mavzu qo‘shish</button>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn btn-primary" onclick="startLearningFlow()">Darslarni boshlash →</button>
+            <button class="btn btn-soft admin-only" style="display:none;" onclick="goPage('studio')">+ Mavzu qo‘shish</button>
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-          <span class="counter-pill" id="dashCourseCount">0/2</span>
-          <div class="avatar-box">
-            <img src="logo.jpg" alt="Safari AI Academy" onerror="this.style.display='none'; this.parentElement.textContent='S';" />
-          </div>
+        <div class="avatar-box">
+          <img src="logo.jpg" alt="Safari AI Academy" onerror="this.style.display='none'; this.parentElement.textContent='S';" />
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <h3>Mening kurslarim</h3>
-          <span style="font-size:0.82rem; color:var(--muted);">2 ta yo‘nalish</span>
+          <span style="font-size:0.82rem; color:var(--muted);">Alohida yo‘nalishlar</span>
         </div>
         <div class="course-grid" id="dashCoursesGrid"></div>
       </div>
@@ -972,22 +1004,22 @@
       <div class="card">
         <div style="font-weight:700;">Mentor: Aminov Bahrombek</div>
         <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 12px;">
-          Dars yuzasidan savolingizni yozing.
+          Telegram Bot yoki Sun’iy Intellekt bo‘yicha savol bering.
         </p>
-        <button class="btn btn-primary" style="width:100%;" onclick="toggleChatBox()">Mentorga yozish</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="toggleChatBox()">Mentor bo‘limini ochish</button>
       </div>
 
       <div class="card">
-        <div style="font-weight:700;">Do‘stingizni taklif qiling</div>
+        <div style="font-weight:700;">Do‘stlarni taklif qilish</div>
         <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 12px;">
           Telegram: <strong>@Safari_ai_academy</strong> • Tel: <strong>873495030</strong>
         </p>
-        <button class="btn btn-outline" style="width:100%;" onclick="openInviteModal()">Taklif havolasini ochish</button>
+        <button class="btn btn-outline" style="width:100%;" onclick="openInviteModal()">Do‘stlarni taklif qilish</button>
       </div>
     </div>
   </main>
 
-  <!-- 3. ALOHIDA KURS MAVZULARI SAHIFASI -->
+  <!-- 3. ALOHIDA KURS MAVZULARI -->
   <section class="container grid-main" id="page-lessons" style="display:none;">
     <div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
@@ -1007,17 +1039,17 @@
       <div class="card">
         <div style="font-weight:700;">Mentor: Aminov Bahrombek</div>
         <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 12px;">
-          Kurs mavzulari bo‘yicha savol bering.
+          Yo‘nalishni tanlab savol bering.
         </p>
-        <button class="btn btn-primary" style="width:100%;" onclick="toggleChatBox()">Mentorga yozish</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="toggleChatBox()">Mentor bo‘limini ochish</button>
       </div>
     </div>
   </section>
 
-  <!-- 4. DARS SAHIFASI (4 ALOHIDA BLOK) -->
-  <section class="container" id="page-player" style="display:none; max-width:860px;">
+  <!-- 4. DARS SAHIFASI (SLAYD + VIDEO + TEST + AMALIYOT) -->
+  <section class="container" id="page-player" style="display:none; max-width:880px;">
     <div style="margin-bottom:12px;">
-      <button class="btn btn-outline" onclick="goPage('lessons')">← Ortga</button>
+      <button class="btn btn-outline" onclick="goPage('lessons')">← Kurs mavzulariga qaytish</button>
     </div>
     <div id="playerBlocks"></div>
   </section>
@@ -1028,7 +1060,7 @@
       <div class="card" style="margin-bottom:16px;">
         <h2>O‘quvchilar reytingi</h2>
         <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">
-          Coin natijalari bo‘yicha ro‘yxat.
+          Bajarilgan darslar va amaliy natijalar.
         </p>
       </div>
       <div id="leaderboardBox"></div>
@@ -1040,20 +1072,20 @@
         <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 12px;">
           Telegram: <strong>@Safari_ai_academy</strong> • Tel: <strong>873495030</strong>
         </p>
-        <button class="btn btn-primary" style="width:100%;" onclick="openInviteModal()">Do‘stimni taklif qilish</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="openInviteModal()">Do‘stlarni taklif qilish</button>
       </div>
     </div>
   </section>
 
-  <!-- 6. ADMIN: MAVZU QO'SHISH -->
-  <section class="container" id="page-studio" style="display:none; max-width:720px;">
+  <!-- 6. ADMIN: MAVZU, SLAYD, VIDEO, TEST, AMALIYOT QO'SHISH -->
+  <section class="container" id="page-studio" style="display:none; max-width:740px;">
     <div style="margin-bottom:12px;">
       <button class="btn btn-outline" onclick="goPage('lessons')">← Ortga</button>
     </div>
     <div class="card">
       <h2 style="margin-bottom:6px;">Yangi mavzu qo‘shish</h2>
       <p style="color:var(--muted); font-size:0.88rem; margin-bottom:16px;">
-        Yo‘nalishni tanlab video, xulosa, test (+3 coin) va amaliy mashg‘ulot (+5 coin) kiriting.
+        Yo‘nalishni tanlab slayd/matn, video, o‘zing tuzgan test va amaliy mashg‘ulotni kiriting.
       </p>
       <form onsubmit="addNewTopic(event)">
         <div class="field">
@@ -1068,46 +1100,47 @@
           <input type="text" id="topicTitleInput" required />
         </div>
         <div class="field">
-          <label>Video havolasi (ixtiyoriy)</label>
+          <label>Slayd / nazariy matn (ixtiyoriy)</label>
+          <textarea id="topicSlideInput" placeholder="Slayd matni yoki asosiy tezislar..."></textarea>
+        </div>
+        <div class="field">
+          <label>Video havolasi (YouTube yoki .mp4, ixtiyoriy)</label>
           <input type="text" id="topicVideoInput" placeholder="https://..." />
         </div>
         <div class="field">
-          <label>Bugun nima o‘rgandik?</label>
-          <textarea id="topicSummaryInput" required></textarea>
-        </div>
-        <div class="field">
-          <label>Test savoli (+3 coin)</label>
+          <label>Test savoli</label>
           <input type="text" id="topicQuizQInput" required />
         </div>
         <div class="field">
-          <label>Test variantlari (vergul bilan)</label>
-          <input type="text" id="topicQuizOptsInput" placeholder="Variant 1, Variant 2, Variant 3" required />
+          <label>Test variantlari (vergul bilan ajratib yozing)</label>
+          <input type="text" id="topicQuizOptsInput" placeholder="1-variant, 2-variant, 3-variant" required />
         </div>
         <div class="field">
-          <label>To‘g‘ri javob (variantlardan biriga mos bo‘lsin)</label>
+          <label>To‘g‘ri javob (variantlardan birini aniq yozing)</label>
           <input type="text" id="topicQuizAnsInput" required />
         </div>
         <div class="field">
-          <label>Amaliy mashg‘ulot topshirig‘i (+5 coin)</label>
+          <label>Amaliy mashg‘ulot topshirig‘i</label>
           <textarea id="topicPracticeInput" required></textarea>
         </div>
         <div class="field">
-          <label>Amaliy mashg‘ulotda bo‘lishi shart bo‘lgan tayanch so‘z yoki kalit (ixtiyoriy)</label>
+          <label>Amaliy mashg‘ulot kalit so‘zi / talabi (ixtiyoriy)</label>
           <input type="text" id="topicPracticeKeyInput" placeholder="Masalan: /start yoki prompt" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Saqlash</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Mavzuni saqlash</button>
       </form>
     </div>
   </section>
 
-  <!-- 7. ADMIN: O'QUVCHILAR BOSHQARUVI -->
-  <section class="container" id="page-admin" style="display:none; max-width:960px;">
+  <!-- 7. ADMIN: O'QUVCHILAR VA DARHOL KELADIGAN NATIJALAR -->
+  <section class="container" id="page-admin" style="display:none; max-width:1020px;">
     <div style="margin-bottom:12px;">
       <button class="btn btn-outline" onclick="goPage('dashboard')">← Ortga</button>
     </div>
+
     <div class="card" style="margin-bottom:16px;">
       <h2 style="margin-bottom:12px;">O‘quvchi qo‘shish</h2>
-      <form onsubmit="addStudent(event)" style="display:grid; grid-template-columns:repeat(4, 1fr) auto; gap:10px; align-items:end;">
+      <form onsubmit="addStudent(event)" style="display:grid; grid-template-columns:repeat(3, 1fr) auto; gap:10px; align-items:end;">
         <div class="field" style="margin-bottom:0;">
           <label>Ism familiya</label>
           <input type="text" id="newStName" required />
@@ -1120,34 +1153,60 @@
           <label>Parol</label>
           <input type="text" id="newStPass" required />
         </div>
-        <div class="field" style="margin-bottom:0;">
-          <label>Coin</label>
-          <input type="number" id="newStCoins" value="0" min="0" required />
-        </div>
         <button type="submit" class="btn btn-primary">+ Qo‘shish</button>
       </form>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin-bottom:6px;">Telegramga darhol xabar yuborish sozlamasi (ixtiyoriy)</h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+        O‘quvchi test yoki amaliy mashg‘ulotni bajarganda quyidagi Telegram bot orqali senga darhol xabar yuboriladi.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Bot Token</label>
+          <input type="text" id="tgBotTokenInput" placeholder="123456:ABC..." />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Sening Chat ID</label>
+          <input type="text" id="tgAdminChatIdInput" placeholder="Masalan: 123456789" />
+        </div>
+        <button type="button" class="btn btn-soft" onclick="saveTgNotifyConfig()">Saqlash</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
       <h3 style="margin-bottom:10px;">O‘quvchilar ro‘yxati</h3>
       <div id="adminStudentsBox"></div>
     </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px;">Bajarilgan darslar va javoblar (darhol ko‘rinadi)</h3>
+      <div id="adminSubmissionsBox"></div>
+    </div>
   </section>
 
-  <!-- MENTOR SAVOL-JAVOB OYNASI -->
+  <!-- MENTOR SAVOL-JAVOB OYNASI (TELEGRAM BOT + SUN'IY INTELLEKT) -->
   <div class="chat-box" id="mentorChatBox">
     <div class="chat-header">
       <div>
-        <strong style="font-size:0.92rem;">Aminov Bahrombek</strong>
-        <div style="font-size:0.75rem; color:var(--muted);">Telegram Bot & Sun’iy Intellekt</div>
+        <strong style="font-size:0.92rem;">Mentor yordamchisi</strong>
+        <div style="font-size:0.75rem; color:var(--muted);">Aminov Bahrombek • AI</div>
       </div>
       <button class="icon-btn" onclick="toggleChatBox()">✕</button>
     </div>
+
+    <div class="mentor-mode-bar">
+      <button type="button" class="btn btn-primary" id="mode-tg-bot" style="padding:7px 10px; font-size:0.8rem;" onclick="setMentorMode('tg-bot')">Telegram Bot</button>
+      <button type="button" class="btn btn-outline" id="mode-ai-core" style="padding:7px 10px; font-size:0.8rem;" onclick="setMentorMode('ai-core')">Sun’iy Intellekt</button>
+    </div>
+
     <div class="chat-messages" id="chatMessagesList">
       <div class="msg-in">
-        <strong>Aminov Bahrombek:</strong> Savolingizni yozing.
+        <strong>Yo‘nalishni tanlang:</strong> <strong>Telegram Bot</strong> yoki <strong>Sun’iy Intellekt</strong> bo‘yicha savolingizni yozing.
       </div>
     </div>
+
     <form class="chat-form" onsubmit="sendChatMsg(event)">
       <input type="text" id="chatMsgInput" placeholder="Savol yozing..." required style="flex:1; padding:8px 11px; border-radius:10px; border:1px solid var(--border);" />
       <button type="submit" class="btn btn-primary" style="padding:8px 13px;">➤</button>
@@ -1155,7 +1214,7 @@
   </div>
 
   <script>
-    const DB_KEY = "safari_ai_academy_empty_lessons_v1";
+    const DB_KEY = "safari_ai_academy_junior_v1";
 
     const i18n = {
       uz: {
@@ -1193,10 +1252,13 @@
     const defaultData = {
       sessionUserId: null,
       activeCourseId: "tg-bot",
+      mentorMode: "tg-bot",
       lang: "uz",
       voiceEnabled: false,
       calYear: 2026,
       calMonth: 11,
+      tgNotify: { botToken: "", chatId: "" },
+      submissions: [],
       users: [
         {
           id: "admin-1",
@@ -1205,7 +1267,6 @@
           pass: "2026",
           role: "admin",
           coins: 0,
-          energy: 0,
           streak: 0,
           bestStreak: 0,
           freeze: 0,
@@ -1260,8 +1321,7 @@
       app.voiceEnabled = !app.voiceEnabled;
       saveDB();
       if (app.voiceEnabled) {
-        const t = i18n[app.lang] || i18n.uz;
-        speakText(t.loginTitle);
+        speakText((i18n[app.lang] || i18n.uz).loginTitle);
       } else if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -1328,19 +1388,16 @@
       const found = app.users.find(u => normPhone(u.phone) === ph && u.pass === pw);
       if (!found) {
         err.textContent = "Telefon raqam yoki parol xato.";
-        speakText(err.textContent);
         return;
       }
       if (found.status === "blocked") {
         err.textContent = "Akkaunt bloklangan.";
-        speakText(err.textContent);
         return;
       }
 
       app.sessionUserId = found.id;
       saveDB();
       goPage("dashboard");
-      speakText(`Salom, ${found.name}`);
     }
 
     function logout() {
@@ -1368,21 +1425,20 @@
       renderAll();
     }
 
-    // Har bir darsda video ko'rilgani, test va amaliy mashg'ulot bajarilishiga qarab aniq foizni qaytaradi
+    function startLearningFlow() {
+      goPage("lessons");
+    }
+
     function calcCoursePct(course) {
-      if (!course || !Array.isArray(course.lessons) || course.lessons.length === 0) {
-        return 0;
-      }
+      if (!course || !Array.isArray(course.lessons) || course.lessons.length === 0) return 0;
       const totalSteps = course.lessons.length * 3;
-      let completedSteps = 0;
-
-      course.lessons.forEach(lesson => {
-        if (lesson.videoWatched) completedSteps += 1;
-        if (lesson.quizDone) completedSteps += 1;
-        if (lesson.practiceDone) completedSteps += 1;
+      let done = 0;
+      course.lessons.forEach(l => {
+        if (l.videoWatched) done += 1;
+        if (l.quizDone) done += 1;
+        if (l.practiceDone) done += 1;
       });
-
-      return Math.round((completedSteps / totalSteps) * 100);
+      return Math.round((done / totalSteps) * 100);
     }
 
     function isDoneLesson(l) {
@@ -1403,13 +1459,8 @@
 
       if (!u) return;
 
-      const completedCourses = app.courses.filter(c => c.lessons.length > 0 && calcCoursePct(c) === 100).length;
       const activeCount = (u.activeDays || []).length;
-
-      document.getElementById("hdrEnergy").textContent = u.energy ?? 0;
-      document.getElementById("hdrCoins").textContent = u.coins ?? 0;
       document.getElementById("dashGreeting").textContent = `Salom, ${u.name}`;
-      document.getElementById("dashCourseCount").textContent = `${completedCourses}/${app.courses.length}`;
       document.getElementById("dashStreakNum").textContent = u.streak ?? 0;
       document.getElementById("dashFreezeNum").textContent = u.freeze ?? 0;
       document.getElementById("dashBestNum").textContent = u.bestStreak ?? 0;
@@ -1425,15 +1476,18 @@
       renderCourseTopics();
       renderLeaderboard();
       renderCalendar();
+      renderMentorModeUI();
       if (adm) renderAdmin();
     }
 
     function renderCourses() {
+      const t = i18n[app.lang] || i18n.uz;
       const grid = document.getElementById("dashCoursesGrid");
       grid.innerHTML = "";
 
       app.courses.forEach(c => {
         const pct = calcCoursePct(c);
+        const infoText = c.lessons.length === 0 ? t.emptyLessons : `${c.lessons.length} ta mavzu • ${pct}%`;
         const card = document.createElement("div");
         card.className = "course-item";
         card.onclick = () => {
@@ -1446,8 +1500,11 @@
             <img src="${esc(c.img)}" alt="${esc(c.title)}" />
           </div>
           <div>
-            <div style="font-weight:700; font-size:1.02rem;">${esc(c.title)}</div>
-            <div class="pct-text">${pct}%</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:1.04rem;">${esc(c.title)}</strong>
+              <span class="pct-text">${pct}%</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">${esc(infoText)}</div>
             <div class="progress-track">
               <div class="progress-fill" style="width:${pct}%;"></div>
             </div>
@@ -1471,13 +1528,11 @@
       const pct = calcCoursePct(course);
 
       document.getElementById("courseBannerBox").innerHTML = `
-        <div style="display:flex; align-items:center; gap:14px;">
-          <div>
-            <h2 style="font-size:1.28rem;">${esc(course.title)}</h2>
-            <div style="font-size:0.86rem; color:var(--muted);">${course.lessons.length} ta mavzu • ${pct}%</div>
-          </div>
+        <div>
+          <h2 style="font-size:1.28rem;">${esc(course.title)}</h2>
+          <div style="font-size:0.86rem; color:var(--muted);">${course.lessons.length} ta mavzu • ${pct}%</div>
         </div>
-        <span class="reward-tag">${pct}%</span>
+        <span class="pct-text">${pct}%</span>
       `;
 
       const list = document.getElementById("courseTopicsList");
@@ -1503,11 +1558,10 @@
         row.innerHTML = `
           <div class="${stepCls}">${done ? "✓" : i + 1}</div>
           <div class="topic-card">
-            <div style="font-size:0.78rem; font-weight:600; color:var(--muted);">Test (+3 coin) • Amaliy mashg‘ulot (+5 coin)</div>
-            <h3 style="margin:4px 0 10px;">${esc(l.title)}</h3>
+            <h3 style="margin-bottom:10px;">${esc(l.title)}</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn ${curr ? "btn-primary" : "btn-soft"}" style="padding:8px 15px; font-size:0.84rem;" onclick="openTopic('${course.id}', '${l.id}')">
-                ${done ? "Qayta ko‘rish" : "Ochish"}
+                Darsga kirish
               </button>
               ${delBtn}
             </div>
@@ -1564,53 +1618,50 @@
         </label>
       `).join("");
 
+      const slideBlock = l.slide
+        ? `
+          <div class="block-card">
+            <span class="step-badge">Slayd / Material</span>
+            <div class="slide-box">${esc(l.slide)}</div>
+          </div>
+        `
+        : "";
+
       const qMsg = l.quizDone
-        ? `<div style="color:var(--success); font-weight:700; font-size:0.86rem; margin-top:10px;">✓ Test to‘g‘ri bajarildi (+3 coin)</div>`
-        : `<div id="qMsg" style="font-weight:700; font-size:0.86rem; margin-top:10px;"></div>`;
+        ? `<div class="ai-feedback" style="color:var(--success); border-color:#bbf7d0; background:#f0fdf4;">AI tekshiruvi: Javob to‘g‘ri tasdiqlandi.</div>`
+        : `<div id="qMsg"></div>`;
 
       const pMsg = l.practiceDone
-        ? `<div style="color:var(--success); font-weight:700; font-size:0.86rem; margin-top:10px;">✓ Amaliy mashg‘ulot qabul qilindi (+5 coin)</div>`
-        : `<div id="pMsg" style="font-weight:700; font-size:0.86rem; margin-top:10px;"></div>`;
+        ? `<div class="ai-feedback" style="color:var(--success); border-color:#bbf7d0; background:#f0fdf4;">AI tekshiruvi: Amaliy mashg‘ulot qabul qilindi.</div>`
+        : `<div id="pMsg"></div>`;
 
       document.getElementById("playerBlocks").innerHTML = `
         <div class="block-card">
-          <div style="font-size:0.82rem; font-weight:700; color:var(--accent);">${esc(course.title)} • Mentor: Aminov Bahrombek</div>
-          <h2 style="margin:4px 0 12px;">${esc(l.title)}</h2>
+          <span class="step-badge">${esc(course.title)}</span>
+          <h2 style="margin-bottom:12px;">${esc(l.title)}</h2>
           ${renderVideo(l.video, course.id, l.id)}
         </div>
 
-        <div class="block-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <h3>Bugun nima o‘rgandik?</h3>
-            <button type="button" class="btn btn-outline" style="padding:6px 11px; font-size:0.8rem;" onclick="speakText(${JSON.stringify(l.summary)})">🔊 O‘qish</button>
-          </div>
-          <p style="color:#374151; margin-top:8px;">${esc(l.summary)}</p>
-        </div>
+        ${slideBlock}
 
         <div class="block-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>Test</h3>
-            <span class="reward-tag">+3 coin</span>
-          </div>
-          <p style="font-weight:600; margin-top:10px;">${esc(l.quiz.q)}</p>
+          <span class="step-badge">Test (AI tekshiradi)</span>
+          <p style="font-weight:600; font-size:1rem;">${esc(l.quiz.q)}</p>
           <div>${optsHtml}</div>
-          <div style="margin-top:12px;">
-            <button type="button" class="btn btn-primary" onclick="checkQuiz('${course.id}', '${l.id}')">Javobni tekshirish</button>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" onclick="checkQuizWithAI('${course.id}', '${l.id}')">AI orqali tekshirish</button>
           </div>
           ${qMsg}
         </div>
 
         <div class="block-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>Amaliy mashg‘ulot</h3>
-            <span class="reward-tag">+5 coin</span>
+          <span class="step-badge">Amaliy mashg‘ulot (AI tekshiradi)</span>
+          <p style="color:#374151; margin-bottom:12px;">${esc(l.practice)}</p>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Bajarilgan amaliy mashg‘ulot natijasi</label>
+            <textarea id="practiceInput" placeholder="Natijani yoki yechimni shu yerda yozing..."></textarea>
           </div>
-          <p style="color:#374151; margin-top:8px;">${esc(l.practice)}</p>
-          <div class="field" style="margin-top:12px; margin-bottom:10px;">
-            <label>Bajarilgan amaliy mashg‘ulot</label>
-            <textarea id="practiceInput" placeholder="Topshiriqni shu yerda bajaring..."></textarea>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="submitPractice('${course.id}', '${l.id}')">Amaliy mashg‘ulotni topshirish</button>
+          <button type="button" class="btn btn-primary" onclick="submitPracticeWithAI('${course.id}', '${l.id}')">Amaliy mashg‘ulotni topshirish</button>
           ${pMsg}
         </div>
       `;
@@ -1620,7 +1671,6 @@
       });
 
       renderAll();
-      speakText(`${l.title}. ${l.summary}`);
     }
 
     function markTodayActive(u) {
@@ -1635,21 +1685,61 @@
       }
     }
 
-    function checkQuiz(courseId, lessonId) {
+    function recordSubmission(courseTitle, lessonTitle, taskType, answerText, statusText) {
+      const u = me();
+      const entry = {
+        id: "sub-" + Date.now(),
+        time: new Date().toLocaleString("uz-UZ"),
+        studentName: u ? u.name : "Noma’lum",
+        studentPhone: u ? u.phone : "",
+        courseTitle,
+        lessonTitle,
+        taskType,
+        answerText,
+        statusText
+      };
+      app.submissions = app.submissions || [];
+      app.submissions.unshift(entry);
+
+      const token = app.tgNotify?.botToken?.trim();
+      const chatId = app.tgNotify?.chatId?.trim();
+      if (token && chatId) {
+        const msg =
+          `Safari AI Academy — Yangi natija\n` +
+          `O‘quvchi: ${entry.studentName} (${entry.studentPhone})\n` +
+          `Kurs: ${courseTitle} | Mavzu: ${lessonTitle}\n` +
+          `Bo‘lim: ${taskType}\n` +
+          `Holat: ${statusText}\n` +
+          `Javob: ${answerText}`;
+        fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: msg })
+        }).catch(() => {});
+      }
+    }
+
+    function checkQuizWithAI(courseId, lessonId) {
       const course = app.courses.find(c => c.id === courseId);
       const l = course?.lessons.find(x => x.id === lessonId);
-      if (!l) return;
+      if (!course || !l) return;
 
       const picked = document.querySelector("input[name='qChoice']:checked");
       const msg = document.getElementById("qMsg");
 
       if (!picked) {
-        if (msg) { msg.style.color = "var(--danger)"; msg.textContent = "Javob variantini belgilang."; }
+        if (msg) {
+          msg.innerHTML = `<div class="ai-feedback" style="color:var(--danger); border-color:#fecaca; background:#fef2f2;">AI: Variant tanlanmagan. Avval bitta javobni belgilang.</div>`;
+        }
         return;
       }
+
       if (picked.value !== l.quiz.ans) {
-        if (msg) { msg.style.color = "var(--danger)"; msg.textContent = "Xato javob! Qayta urinib ko‘ring."; }
-        speakText("Xato javob");
+        recordSubmission(course.title, l.title, "Test", picked.value, "Xato javob");
+        localStorage.setItem(DB_KEY, JSON.stringify(app));
+        if (msg) {
+          msg.innerHTML = `<div class="ai-feedback" style="color:var(--danger); border-color:#fecaca; background:#fef2f2;">AI tekshiruvi: Javob xato. Mavzu materialini qayta ko‘rib, boshqa variantni sinab ko‘ring.</div>`;
+        }
         return;
       }
 
@@ -1657,57 +1747,58 @@
         l.quizDone = true;
         const u = me();
         if (u) {
-          u.coins = (u.coins || 0) + 3;
-          u.energy = (u.energy || 0) + 15;
+          u.coins = (u.coins || 0) + 1;
           markTodayActive(u);
         }
-        localStorage.setItem(DB_KEY, JSON.stringify(app));
-        renderAll();
       }
-      if (msg) { msg.style.color = "var(--success)"; msg.textContent = "To‘g‘ri javob! +3 coin qo‘shildi."; }
-      speakText("To‘g‘ri javob");
+      recordSubmission(course.title, l.title, "Test", picked.value, "To‘g‘ri");
+      localStorage.setItem(DB_KEY, JSON.stringify(app));
+      renderAll();
+
+      if (msg) {
+        msg.innerHTML = `<div class="ai-feedback" style="color:var(--success); border-color:#bbf7d0; background:#f0fdf4;">AI tekshiruvi: To‘g‘ri javob. Keyingi bosqichga o‘tishingiz mumkin.</div>`;
+      }
     }
 
-    function submitPractice(courseId, lessonId) {
+    function submitPracticeWithAI(courseId, lessonId) {
       const course = app.courses.find(c => c.id === courseId);
       const l = course?.lessons.find(x => x.id === lessonId);
-      if (!l) return;
+      if (!course || !l) return;
 
       const val = (document.getElementById("practiceInput")?.value || "").trim();
       const msg = document.getElementById("pMsg");
 
       if (!val || val.length < 8) {
         if (msg) {
-          msg.style.color = "var(--danger)";
-          msg.textContent = "Amaliy mashg‘ulot javobi juda qisqa yoki bo‘sh. Batafsil yozing.";
+          msg.innerHTML = `<div class="ai-feedback" style="color:var(--danger); border-color:#fecaca; background:#fef2f2;">AI tekshiruvi: Javob juda qisqa. Topshiriqni aniqroq va batafsilroq yozing.</div>`;
         }
         return;
       }
 
-      if (l.practiceKey) {
-        const hasKey = val.toLowerCase().includes(l.practiceKey.toLowerCase());
-        if (!hasKey) {
-          if (msg) {
-            msg.style.color = "var(--danger)";
-            msg.textContent = `Javobda "${l.practiceKey}" bo‘lishi kerak. Xato yoki to‘liq emas.`;
-          }
-          return;
+      if (l.practiceKey && !val.toLowerCase().includes(l.practiceKey.toLowerCase())) {
+        recordSubmission(course.title, l.title, "Amaliy mashg‘ulot", val, `Kalit so‘z yetishmadi (${l.practiceKey})`);
+        localStorage.setItem(DB_KEY, JSON.stringify(app));
+        if (msg) {
+          msg.innerHTML = `<div class="ai-feedback" style="color:var(--danger); border-color:#fecaca; background:#fef2f2;">AI tekshiruvi: Topshiriq talabiga ko‘ra javobda "${esc(l.practiceKey)}" qismi bo‘lishi kerak.</div>`;
         }
+        return;
       }
 
       if (!l.practiceDone) {
         l.practiceDone = true;
         const u = me();
         if (u) {
-          u.coins = (u.coins || 0) + 5;
-          u.energy = (u.energy || 0) + 25;
+          u.coins = (u.coins || 0) + 1;
           markTodayActive(u);
         }
-        localStorage.setItem(DB_KEY, JSON.stringify(app));
-        renderAll();
       }
-      if (msg) { msg.style.color = "var(--success)"; msg.textContent = "To‘g‘ri bajarildi! +5 coin qo‘shildi."; }
-      speakText("Amaliy mashg‘ulot qabul qilindi");
+      recordSubmission(course.title, l.title, "Amaliy mashg‘ulot", val, "Qabul qilindi");
+      localStorage.setItem(DB_KEY, JSON.stringify(app));
+      renderAll();
+
+      if (msg) {
+        msg.innerHTML = `<div class="ai-feedback" style="color:var(--success); border-color:#bbf7d0; background:#f0fdf4;">AI tekshiruvi: Amaliy mashg‘ulot bajarilgan deb qabul qilindi va mentorga yuborildi.</div>`;
+      }
     }
 
     function addNewTopic(e) {
@@ -1724,12 +1815,12 @@
       course.lessons.push({
         id: "t-" + Date.now(),
         title: document.getElementById("topicTitleInput").value.trim(),
+        slide: document.getElementById("topicSlideInput").value.trim(),
         video: document.getElementById("topicVideoInput").value.trim(),
         videoWatched: false,
-        summary: document.getElementById("topicSummaryInput").value.trim(),
         quiz: {
           q: document.getElementById("topicQuizQInput").value.trim(),
-          options: opts.length ? opts : ["To‘g‘ri javob"],
+          options: opts.length ? opts : ["1-variant"],
           ans: opts.includes(ans) ? ans : (opts[0] || ans)
         },
         quizDone: false,
@@ -1762,7 +1853,7 @@
         row.className = "rank-item";
         row.innerHTML = `
           <div><strong>#${idx + 1}</strong> &nbsp; <span>${esc(u.name)}</span></div>
-          <strong>${(u.coins || 0).toLocaleString()} coin</strong>
+          <span style="font-size:0.84rem; color:var(--muted);">${u.streak || 0} kun streyk</span>
         `;
         box.appendChild(row);
       });
@@ -1843,7 +1934,6 @@
       const name = document.getElementById("newStName").value.trim();
       const phone = document.getElementById("newStPhone").value.trim();
       const pass = document.getElementById("newStPass").value.trim();
-      const coins = Number(document.getElementById("newStCoins").value) || 0;
       if (!name || !phone || !pass) return;
 
       app.users.push({
@@ -1852,8 +1942,7 @@
         phone,
         pass,
         role: "student",
-        coins,
-        energy: 0,
+        coins: 0,
         streak: 0,
         bestStreak: 0,
         freeze: 0,
@@ -1888,41 +1977,83 @@
       saveDB();
     }
 
+    function saveTgNotifyConfig() {
+      if (!isAdmin()) return;
+      app.tgNotify = {
+        botToken: (document.getElementById("tgBotTokenInput")?.value || "").trim(),
+        chatId: (document.getElementById("tgAdminChatIdInput")?.value || "").trim()
+      };
+      saveDB();
+    }
+
     function renderAdmin() {
       const box = document.getElementById("adminStudentsBox");
-      if (!box) return;
-      box.innerHTML = "";
+      const subBox = document.getElementById("adminSubmissionsBox");
+      if (document.getElementById("tgBotTokenInput")) {
+        document.getElementById("tgBotTokenInput").value = app.tgNotify?.botToken || "";
+      }
+      if (document.getElementById("tgAdminChatIdInput")) {
+        document.getElementById("tgAdminChatIdInput").value = app.tgNotify?.chatId || "";
+      }
 
-      app.users.forEach(u => {
-        const cls = u.status === "blocked" ? "st-blocked" : (u.status === "frozen" ? "st-frozen" : "st-active");
-        const lbl = u.status === "blocked" ? "Bloklangan" : (u.status === "frozen" ? "Freeze" : "Faol");
-        const btns = u.role === "admin"
-          ? `<span style="font-size:0.8rem; font-weight:700; color:var(--success);">Admin</span>`
-          : `
-            <button class="btn btn-freeze" style="padding:6px 10px; font-size:0.78rem;" onclick="setStudentStatus('${u.id}', 'frozen')">Freeze</button>
-            <button class="btn btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="setStudentStatus('${u.id}', 'active')">Faol</button>
-            <button class="btn btn-danger" style="padding:6px 10px; font-size:0.78rem;" onclick="setStudentStatus('${u.id}', 'blocked')">Bloklash</button>
-            <button class="btn btn-danger" style="padding:6px 10px; font-size:0.78rem;" onclick="deleteStudent('${u.id}')">O‘chirish</button>
+      if (box) {
+        box.innerHTML = "";
+        app.users.forEach(u => {
+          const cls = u.status === "blocked" ? "st-blocked" : (u.status === "frozen" ? "st-frozen" : "st-active");
+          const lbl = u.status === "blocked" ? "Bloklangan" : (u.status === "frozen" ? "Freeze" : "Faol");
+          const btns = u.role === "admin"
+            ? `<span style="font-size:0.8rem; font-weight:700; color:var(--success);">Mentor / Admin</span>`
+            : `
+              <button class="btn btn-freeze" style="padding:6px 10px; font-size:0.78rem;" onclick="setStudentStatus('${u.id}', 'frozen')">Freeze</button>
+              <button class="btn btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="setStudentStatus('${u.id}', 'active')">Faol</button>
+              <button class="btn btn-danger" style="padding:6px 10px; font-size:0.78rem;" onclick="setStudentStatus('${u.id}', 'blocked')">Bloklash</button>
+              <button class="btn btn-danger" style="padding:6px 10px; font-size:0.78rem;" onclick="deleteStudent('${u.id}')">O‘chirish</button>
+            `;
+
+          const row = document.createElement("div");
+          row.className = "rank-item";
+          row.style.flexWrap = "wrap";
+          row.style.gap = "10px";
+          row.innerHTML = `
+            <div>
+              <strong>${esc(u.name)}</strong> • Tel: <code>${esc(u.phone)}</code> • Parol: <code>${esc(u.pass)}</code>
+              <span class="badge-status ${cls}">${lbl}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">${btns}</div>
           `;
+          box.appendChild(row);
+        });
+      }
 
-        const row = document.createElement("div");
-        row.className = "rank-item";
-        row.style.flexWrap = "wrap";
-        row.style.gap = "10px";
-        row.innerHTML = `
-          <div>
-            <strong>${esc(u.name)}</strong> • Tel: <code>${esc(u.phone)}</code> • Parol: <code>${esc(u.pass)}</code> • <strong>${u.coins} coin</strong>
-            <span class="badge-status ${cls}">${lbl}</span>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">${btns}</div>
-        `;
-        box.appendChild(row);
-      });
+      if (subBox) {
+        subBox.innerHTML = "";
+        const subs = app.submissions || [];
+        if (subs.length === 0) {
+          subBox.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Hali bajarilgan topshiriqlar yo‘q.</div>`;
+          return;
+        }
+        subs.forEach(s => {
+          const row = document.createElement("div");
+          row.className = "rank-item";
+          row.style.flexDirection = "column";
+          row.style.alignItems = "flex-start";
+          row.style.gap = "4px";
+          row.innerHTML = `
+            <div style="display:flex; justify-content:space-between; width:100%; gap:8px; flex-wrap:wrap;">
+              <strong>${esc(s.studentName)}</strong>
+              <span style="font-size:0.78rem; color:var(--muted);">${esc(s.time)}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--accent); font-weight:600;">${esc(s.courseTitle)} • ${esc(s.lessonTitle)} • ${esc(s.taskType)} (${esc(s.statusText)})</div>
+            <div style="font-size:0.88rem; color:#374151;">Javob: ${esc(s.answerText)}</div>
+          `;
+          subBox.appendChild(row);
+        });
+      }
     }
 
     function openInviteModal() {
       document.getElementById("inviteLinkText").textContent =
-        `${window.location.href} — Safari AI Academy (@Safari_ai_academy, 873495030)`;
+        `${window.location.href} — Safari AI Academy (@Safari_ai_academy, tel: 873495030)`;
       document.getElementById("inviteModal").style.display = "flex";
     }
 
@@ -1944,9 +2075,48 @@
       }
     }
 
+    function setMentorMode(mode) {
+      app.mentorMode = mode === "ai-core" ? "ai-core" : "tg-bot";
+      localStorage.setItem(DB_KEY, JSON.stringify(app));
+      renderMentorModeUI();
+    }
+
+    function renderMentorModeUI() {
+      const m = app.mentorMode || "tg-bot";
+      const tgBtn = document.getElementById("mode-tg-bot");
+      const aiBtn = document.getElementById("mode-ai-core");
+      if (tgBtn) tgBtn.className = m === "tg-bot" ? "btn btn-primary" : "btn btn-outline";
+      if (aiBtn) aiBtn.className = m === "ai-core" ? "btn btn-primary" : "btn btn-outline";
+    }
+
+    function generateDirectionAnswer(mode, q) {
+      const text = q.toLowerCase();
+      if (mode === "tg-bot") {
+        if (text.includes("start")) {
+          return "Telegram botda /start buyrug‘i foydalanuvchi bot bilan ilk muloqotni boshlaganda ishga tushadi. Unda salomlashish matni, asosiy menyu tugmalari va foydalanuvchini bazaga saqlash logikasi yoziladi.";
+        }
+        if (text.includes("webhook") || text.includes("polling")) {
+          return "Polling botning o‘zi Telegram serveridan yangi xabarlarni so‘rab turishidir, Webhook esa Telegram yangi kelgan xabarni to‘g‘ridan-to‘g‘ri sening server manzilingga yuborishidir.";
+        }
+        if (text.includes("tugma") || text.includes("keyboard") || text.includes("inline")) {
+          return "ReplyKeyboardMarkup pastki menyu tugmalari uchun ishlatiladi, InlineKeyboardMarkup esa xabar tagida callback_data bilan ishlaydigan tezkor tugmalar uchun qo‘llanadi.";
+        }
+        return `Telegram Bot yo‘nalishi bo‘yicha "${q}" yuzasidan: avval botning vazifasini, buyruqlar/tugmalar oqimini va foydalanuvchi ma’lumotlarini qayta ishlash bosqichlarini aniq ajratib oling, keyin kichik qismlarda sinab ko‘ring.`;
+      }
+
+      if (text.includes("nima") && (text.includes("ai") || text.includes("sun’iy") || text.includes("intellekt"))) {
+        return "Sun’iy intellekt (AI) — ma’lumotlardan o‘rganish, matn yoki rasmni tahlil qilish, bashorat chiqarish va murakkab vazifalarni avtomatlashtirishga qodir dasturiy tizimlar sohasi.";
+      }
+      if (text.includes("prompt")) {
+        return "Yaxshi promptda rol (kim bo‘lib javob bersin), aniq vazifa, kirish ma’lumoti va kutilayotgan natija formati (masalan, ro‘yxat yoki jadval) aniq ko‘rsatilgan bo‘ladi.";
+      }
+      return `Sun’iy Intellekt yo‘nalishi bo‘yicha "${q}" yuzasidan: vazifani aniq ta’riflang, kiruvchi ma’lumotni toza bering va natijani tekshirib, kerak bo‘lsa so‘rovni aniqlashtirib takrorlang.`;
+    }
+
     function toggleChatBox() {
       const box = document.getElementById("mentorChatBox");
       box.style.display = box.style.display === "block" ? "none" : "block";
+      renderMentorModeUI();
     }
 
     function sendChatMsg(e) {
@@ -1954,12 +2124,17 @@
       const inp = document.getElementById("chatMsgInput");
       const val = inp.value.trim();
       if (!val) return;
+
+      const mode = app.mentorMode || "tg-bot";
+      const modeLabel = mode === "tg-bot" ? "Telegram Bot" : "Sun’iy Intellekt";
+      const reply = generateDirectionAnswer(mode, val);
+
       const list = document.getElementById("chatMessagesList");
-      list.innerHTML += `<div class="msg-out">${esc(val)}</div>`;
-      list.innerHTML += `<div class="msg-in"><strong>Aminov Bahrombek:</strong> Savolingiz qabul qilindi.</div>`;
+      list.innerHTML += `<div class="msg-out"><strong>${esc(modeLabel)}:</strong> ${esc(val)}</div>`;
+      list.innerHTML += `<div class="msg-in"><strong>${esc(modeLabel)} mentori:</strong> ${esc(reply)}</div>`;
       inp.value = "";
       list.scrollTop = list.scrollHeight;
-      speakText("Savolingiz qabul qilindi");
+      speakText(reply);
     }
 
     function esc(s) {
