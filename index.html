@@ -392,7 +392,7 @@
       <form onsubmit="loginSubmit(event)">
         <div class="field">
           <label id="lblPhone">Telefon raqam</label>
-          <input type="tel" id="inpPhone" value="998" placeholder="998901234567" required />
+          <input type="tel" id="inpPhone" value="+998" placeholder="+998901234567" required />
         </div>
         <div class="field">
           <label id="lblPass">Parol</label>
@@ -461,7 +461,7 @@
     <div class="card">
       <h2 style="margin-bottom:8px;">Do‘stlar</h2>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
-        Safari Academy — @Safari_ai_academy • 998873495030
+        Safari Academy — @Safari_ai_academy • +998873495030
       </p>
       <div id="friendShareUrl" style="background:#f9fafb; border:1px solid var(--border); border-radius:12px; padding:10px; font-size:0.84rem; margin-bottom:12px; word-break:break-all;"></div>
       <button type="button" class="btn btn-primary" onclick="copyFriendLink()">Havolani nusxalash</button>
@@ -554,7 +554,7 @@
       activeCourse: "tg-bot",
       mentorTopic: "tg-bot",
       accounts: [
-        { name: "Aminov Bahrombek", phone: "998873495030", pass: "2026", role: "admin", coins: 0, points: 0 }
+        { name: "Aminov Bahrombek", phone: "+998873495030", pass: "2026", role: "admin", coins: 0, points: 0 }
       ],
       courses: [
         { id: "tg-bot", title: "Telegram Bot", img: "tg-bot.jpg", lessons: [] },
@@ -621,7 +621,7 @@
         return;
       }
 
-      if (ph === "998873495030" && pw !== "2026") {
+      if (ph === "+998873495030" && pw !== "2026") {
         err.textContent = "Parol noto‘g‘ri.";
         return;
       }
