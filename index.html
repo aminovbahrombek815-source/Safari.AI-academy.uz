@@ -1149,4 +1149,72 @@
     go(db.loggedIn ? "home" : "login");
   </script>
 </body>
+  <script>
+  // Ovoz ijrochisi
+  let soundEnabled = true;
+  let currentAudio = null;
+
+  function playVoice(fileName) {
+    if (!soundEnabled || !fileName) return;
+    try {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      currentAudio = new Audio(fileName);
+      currentAudio.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  // Mavjud funksiyalarga ovozlarni ulash
+  const _origGo = go;
+  go = function(page) {
+    _origGo(page);
+    if (page === "home") playVoice("courses-intro.mp3");
+    if (page === "mentor") playVoice("mentor-greet.mp3");
+  };
+
+  const _origHandleLogin = handleLogin;
+  handleLogin = function(e) {
+    const wasLoggedIn = db.loggedIn;
+    _origHandleLogin(e);
+    if (!wasLoggedIn && db.loggedIn) {
+      playVoice("welcome.mp3");
+    }
+  };
+
+  const _origEnterCourse = enterCourse;
+  enterCourse = function(id) {
+    _origEnterCourse(id);
+    if (id === "tg-bot") playVoice("tg-bot-intro.mp3");
+    if (id === "ai-core") playVoice("ai-intro.mp3");
+    const c = db.courses.find(x => x.id === id);
+    if (c && !c.lessons.length) {
+      setTimeout(() => playVoice("no-lessons.mp3"), 4500);
+    }
+  };
+
+  const _origSelectCourseTab = selectCourseTab;
+  selectCourseTab = function(id) {
+    _origSelectCourseTab(id);
+    if (id === "tg-bot") playVoice("tg-bot-intro.mp3");
+    if (id === "ai-core") playVoice("ai-intro.mp3");
+  };
+
+  const _origVerifyQuiz = verifyQuiz;
+  verifyQuiz = function(courseId, lessonId) {
+    const before = activeUser()?.points || 0;
+    _origVerifyQuiz(courseId, lessonId);
+    const after = activeUser()?.points || 0;
+    if (after > before) playVoice("task-done.mp3");
+  };
+
+  const _origVerifyPractice = verifyPractice;
+  verifyPractice = function() {
+    const before = activeUser()?.points || 0;
+    _origVerifyPractice();
+    const after = activeUser()?.points || 0;
+    if (after > before) playVoice("task-done.mp3");
+  };
+</script>
 </html>
