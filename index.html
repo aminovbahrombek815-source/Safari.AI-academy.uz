@@ -7,7 +7,7 @@
   <title>Safari Academy</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6f9;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --ink: #0f172a;
@@ -16,11 +16,12 @@
       --accent: #ff5b14;
       --accent-soft: #fff4ed;
       --accent-border: #fed7aa;
+      --navy: #1e3a8a;
       --green: #16a34a;
       --red: #dc2626;
       --amber: #d97706;
-      --radius: 20px;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,15 +29,47 @@
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 10% 6%, rgba(255, 91, 20, 0.08), transparent 34%),
-        radial-gradient(circle at 90% 8%, rgba(14, 165, 233, 0.07), transparent 34%),
+        radial-gradient(circle at 12% 8%, rgba(255, 91, 20, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(59, 130, 246, 0.08), transparent 36%),
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.55;
+      overflow-x: hidden;
     }
 
-    /* Yuqori navigatsiya (Junior IT uslubida toza) */
+    /* Yumshoq qor yog'ish qatlami */
+    #snowLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -32px;
+      color: #93c5fd;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(59, 130, 246, 0.22));
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(18px, 50vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(-12px, 105vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Yuqori navigatsiya */
     header {
       position: sticky;
       top: 0;
@@ -47,7 +80,7 @@
     }
 
     .topbar {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -94,13 +127,13 @@
     }
 
     .nav-btn {
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: #334155;
       font-weight: 600;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
@@ -140,16 +173,18 @@
     }
 
     .wrap {
-      max-width: 1080px;
+      position: relative;
+      z-index: 20;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 24px 20px 64px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow);
     }
 
@@ -173,6 +208,26 @@
       box-shadow: 0 6px 16px rgba(255, 91, 20, 0.22);
     }
     .btn-primary:hover { filter: brightness(0.96); }
+
+    .btn-continue {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 16px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-continue.ready {
+      background: linear-gradient(135deg, #ff5b14 0%, #f97316 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 91, 20, 0.24);
+    }
 
     .btn-soft {
       background: var(--accent-soft);
@@ -293,10 +348,11 @@
     .course-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 15px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow);
     }
 
     .course-card:hover {
@@ -307,7 +363,7 @@
     .course-pic {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 14px;
+      border-radius: 15px;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--surface-soft);
@@ -334,8 +390,8 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
 
@@ -343,7 +399,7 @@
       background: var(--surface);
       border: 1px dashed #cbd5e1;
       border-radius: var(--radius);
-      padding: 32px 20px;
+      padding: 34px 20px;
       text-align: center;
       color: var(--muted);
       font-weight: 700;
@@ -353,10 +409,11 @@
     .video-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       background: #0f172a;
-      margin-top: 12px;
+      margin-top: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
 
     .video-box iframe,
@@ -367,29 +424,121 @@
       display: block;
     }
 
-    /* 1..31 strek kalendari */
+    /* Dars progress chizig'i */
+    .lesson-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff5b14 0%, #f97316 100%);
+      transition: width 0.25s ease;
+    }
+
+    .practice-card {
+      background: #fffdf9;
+      border: 1px solid #f1ece1;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .practice-prompt {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+      max-width: 540px;
+      margin: 10px auto 20px;
+    }
+
+    /* Streak modal oynasi (1..31) */
+    .streak-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 115;
+    }
+
+    .streak-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+    }
+
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .cal-day {
-      padding: 11px 4px;
+      padding: 10px 4px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
       text-align: center;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     .cal-day.active {
-      background: linear-gradient(135deg, #ff5b14 0%, #f59e0b 100%);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .cal-day.today {
+      background: linear-gradient(135deg, #ff5b14 0%, #f97316 100%);
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(255, 91, 20, 0.25);
+      box-shadow: 0 4px 12px rgba(255, 91, 20, 0.28);
+    }
+
+    .challenge-banner {
+      margin-top: 14px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .chat-list {
@@ -426,8 +575,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 16px;
-      border-radius: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
       margin-bottom: 10px;
@@ -463,6 +612,9 @@
 </head>
 <body>
 
+  <!-- QOR YOG'ISH QATLAMI -->
+  <div id="snowLayer" aria-hidden="true"></div>
+
   <header id="topBar" style="display:none;">
     <div class="topbar">
       <div class="brand" onclick="go('home')">
@@ -478,9 +630,9 @@
         <button type="button" class="nav-btn" id="n-mentor" onclick="go('mentor')">Mentor</button>
         <button type="button" class="nav-btn" id="n-leaderboard" onclick="go('leaderboard')">Reyting</button>
         <button type="button" class="nav-btn" id="n-add" onclick="go('add')">+ Mavzu qo‘shish</button>
-        <button type="button" class="nav-btn" id="n-admin" onclick="go('admin')">Admin panel</button>
-        <button type="button" class="nav-btn" id="n-friends" onclick="openFriendsModal()">Do‘stlar</button>
-        <button type="button" class="streak-circle" id="streakCircle" title="Strek kalendari (1-31)" onclick="go('streak')">
+        <button type="button" class="nav-btn" id="n-admin" onclick="go('admin')">Admin paneli</button>
+        <button type="button" class="nav-btn" id="n-friends" onclick="openFriendsModal()">Do‘stlarni qo'sh</button>
+        <button type="button" class="streak-circle" id="streakCircle" title="Streak kalendari" onclick="openStreakModal()">
           <span>🔥</span>
           <span id="streakNum">0</span>
         </button>
@@ -489,8 +641,51 @@
     </div>
   </header>
 
-  <!-- DO'STLAR ULASHISH OYNASI (FAQAT BOSILGANDA OCHILADI) -->
-  <div class="modal-bg" id="friendsModal">
+  <!-- STREAK MODAL OYNASI (1..31) -->
+  <div class="streak-modal-bg" id="streakModal" onclick="if(event.target===this) closeStreakModal()">
+    <div class="streak-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:7px; font-weight:800; font-size:1.15rem;">
+            <span>🔥</span>
+            <span>Streak</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted);">Toshkent vaqti bo‘yicha</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="streakCounterBadge" style="background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border); padding:4px 10px; border-radius:999px; font-weight:800; font-size:0.8rem;">0 / 31</span>
+          <button type="button" class="btn btn-outline" style="padding:5px 10px;" onclick="closeStreakModal()">✕</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; font-weight:800; margin-top:12px; color:#1e293b;">
+        Dekabr 2026
+      </div>
+
+      <div class="cal-grid" style="margin-top:10px; margin-bottom:4px;">
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Du</div>
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Se</div>
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Cho</div>
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Pa</div>
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Ju</div>
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Sh</div>
+        <div style="text-align:center; font-size:0.76rem; color:var(--muted); font-weight:700;">Ya</div>
+      </div>
+
+      <div class="cal-grid" id="cal31Grid"></div>
+
+      <div class="challenge-banner">
+        <div>
+          <div style="font-weight:800; font-size:0.9rem; color:#4c1d95;">🎯 Oylik challenge</div>
+          <div style="font-size:0.78rem; color:#6d28d9;">Mukofot +500 coin</div>
+        </div>
+        <button type="button" class="btn btn-primary" style="padding:7px 13px; font-size:0.8rem;" onclick="activateTodayStreak()">Bugunni belgilash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DO'STLAR ULASHISH OYNASI -->
+  <div class="modal-bg" id="friendsModal" onclick="if(event.target===this) closeFriendsModal()">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3>Do‘stlarni taklif qilish</h3>
@@ -588,10 +783,14 @@
     <div id="courseLessonsBox"></div>
   </section>
 
-  <!-- 4. DARS SAHIFASI -->
-  <section class="wrap" id="page-lesson" style="display:none; max-width:880px;">
-    <div style="margin-bottom:12px;">
-      <button type="button" class="btn btn-outline" onclick="go('courses')">← Kursga qaytish</button>
+  <!-- 4. DARS SAHIFASI (< Ortga + Video + Amaliy vazifa + Davom etish) -->
+  <section class="wrap" id="page-lesson" style="display:none; max-width:900px;">
+    <div class="lesson-top-bar">
+      <button type="button" class="btn btn-outline" onclick="go('courses')">← Ortga</button>
+      <div class="progress-track">
+        <div class="progress-fill" id="lessonProgressBar"></div>
+      </div>
+      <div class="cp-line" id="lessonCpBadge" style="margin-top:0;"></div>
     </div>
     <div id="lessonDetailBox"></div>
   </section>
@@ -620,27 +819,13 @@
     <div class="card">
       <h2 style="margin-bottom:6px;">Reyting</h2>
       <p style="color:var(--muted); font-size:0.88rem; margin-bottom:16px;">
-        O‘quvchilarning Coin, Points va Strek ko‘rsatkichlari.
+        O‘quvchilarning Coin, Points va Streak ko‘rsatkichlari.
       </p>
       <div id="leaderboardBox"></div>
     </div>
   </section>
 
-  <!-- 7. STREK KALENDARI (1..31) -->
-  <section class="wrap" id="page-streak" style="display:none; max-width:740px;">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <div>
-          <h2>Strek kalendari (1–31)</h2>
-          <p id="streakInfoText" style="color:var(--muted); font-size:0.9rem; margin-top:4px;"></p>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="activateTodayStreak()">Bugungi kunni yoqish</button>
-      </div>
-      <div class="cal-grid" id="cal31Grid"></div>
-    </div>
-  </section>
-
-  <!-- 8. MAVZU QO'SHISH -->
+  <!-- 7. MAVZU QO'SHISH -->
   <section class="wrap" id="page-add" style="display:none; max-width:740px;">
     <div class="card">
       <h2 style="margin-bottom:12px;">Mavzu qo‘shish</h2>
@@ -677,7 +862,7 @@
           <input type="text" id="fQuizAns" required />
         </div>
         <div class="field">
-          <label>Amaliy mashg‘ulot</label>
+          <label>Amaliy vazifa</label>
           <textarea id="fPractice" required></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Saqlash</button>
@@ -685,11 +870,21 @@
     </div>
   </section>
 
-  <!-- 9. ADMINISTRATOR PANELI -->
-  <section class="wrap" id="page-admin" style="display:none; max-width:920px;">
+  <!-- 8. KENGAYTIRILGAN ADMINISTRATOR PANELI -->
+  <section class="wrap" id="page-admin" style="display:none; max-width:980px;">
     <div class="card" style="margin-bottom:18px;">
-      <h2 style="margin-bottom:12px;">Administrator paneli — O‘quvchi qo‘shish</h2>
-      <form onsubmit="addStudent(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; align-items:end;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+        <div>
+          <h2>Administrator paneli</h2>
+          <p style="color:var(--muted); font-size:0.86rem;">O‘quvchi qo‘shish, Coin/Points boshqarish, Friz/Blok, Darslar va Qor effekti</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" onclick="toggleSnow()">❄️ Qor effektini almashtirish</button>
+          <button type="button" class="btn btn-outline" onclick="bonusAllStudents()">🎁 Barchaga +1 Coin / +20 Pts</button>
+        </div>
+      </div>
+
+      <form onsubmit="addStudent(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(185px, 1fr)); gap:12px; align-items:end;">
         <div class="field" style="margin-bottom:0;">
           <label>Ism familiya</label>
           <input type="text" id="sName" placeholder="Masalan: Jasurbek" required />
@@ -706,9 +901,14 @@
       </form>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-bottom:18px;">
       <h3 style="margin-bottom:12px;">Akkauntlar boshqaruvi (Coin, Points, Friz, Blok)</h3>
       <div id="adminUsersBox"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px;">Darslar boshqaruvi</h3>
+      <div id="adminLessonsBox"></div>
     </div>
   </section>
 
@@ -751,6 +951,7 @@
       userPhone: "+998",
       activeCourse: "tg-bot",
       mentorTopic: "tg-bot",
+      snowEnabled: true,
       chatHistory: [],
       users: [
         {
@@ -785,6 +986,32 @@
     function saveDb() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       renderAll();
+    }
+
+    function initSnow() {
+      const layer = document.getElementById("snowLayer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      if (db.snowEnabled === false) return;
+
+      const glyphs = ["❄", "❅", "✻", "✳"];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("div");
+        el.className = "snowflake";
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = ((i * 3.7) % 100) + "%";
+        el.style.fontSize = (12 + (i % 4) * 5) + "px";
+        el.style.opacity = (0.35 + (i % 5) * 0.12).toFixed(2);
+        el.style.animationDuration = (9 + (i % 7) * 2.2) + "s";
+        el.style.animationDelay = (-((i * 1.4) % 12)) + "s";
+        layer.appendChild(el);
+      }
+    }
+
+    function toggleSnow() {
+      db.snowEnabled = db.snowEnabled === false ? true : false;
+      saveDb();
+      initSnow();
     }
 
     function onlyDigits(v) {
@@ -871,7 +1098,7 @@
     function go(page) {
       if (!db.loggedIn) page = "login";
 
-      ["login", "home", "courses", "lesson", "mentor", "leaderboard", "streak", "add", "admin"].forEach(p => {
+      ["login", "home", "courses", "lesson", "mentor", "leaderboard", "add", "admin"].forEach(p => {
         const el = document.getElementById("page-" + p);
         if (el) el.style.display = p === page ? "block" : "none";
       });
@@ -898,6 +1125,15 @@
       saveDb();
     }
 
+    function openStreakModal() {
+      renderAll();
+      document.getElementById("streakModal").style.display = "flex";
+    }
+
+    function closeStreakModal() {
+      document.getElementById("streakModal").style.display = "none";
+    }
+
     function bumpStreak(u) {
       if (!u || u.frozen) return;
       const day = new Date().getDate();
@@ -906,6 +1142,23 @@
         u.streakDays.push(day);
         u.streak = (u.streak || 0) + 1;
       }
+    }
+
+    function toggleCalendarDay(day) {
+      const u = currentUser();
+      if (!u) return;
+      if (u.frozen) {
+        alert("Akkaunt friz holatida.");
+        return;
+      }
+      u.streakDays = Array.isArray(u.streakDays) ? u.streakDays : [];
+      if (u.streakDays.includes(day)) {
+        u.streakDays = u.streakDays.filter(d => d !== day);
+      } else {
+        u.streakDays.push(day);
+      }
+      u.streak = u.streakDays.length;
+      saveDb();
     }
 
     function activateTodayStreak() {
@@ -934,6 +1187,7 @@
       const cpHtml = `<span>Coin: ${u?.coins ?? 0}</span><span>Points: ${u?.points ?? 0}</span>`;
       if (document.getElementById("homeCpTg")) document.getElementById("homeCpTg").innerHTML = cpHtml;
       if (document.getElementById("homeCpAi")) document.getElementById("homeCpAi").innerHTML = cpHtml;
+      if (document.getElementById("lessonCpBadge")) document.getElementById("lessonCpBadge").innerHTML = cpHtml;
 
       const cardsBox = document.getElementById("courseCardsBox");
       if (cardsBox) {
@@ -1005,15 +1259,17 @@
       }
 
       const calGrid = document.getElementById("cal31Grid");
-      const sInfo = document.getElementById("streakInfoText");
+      const counterBadge = document.getElementById("streakCounterBadge");
       if (calGrid && u) {
         const days = Array.isArray(u.streakDays) ? u.streakDays : [];
-        if (sInfo) {
-          sInfo.textContent = `Faol strek: ${u.streak || 0} kun • Belglangan kunlar: ${days.length} / 31 ${u.frozen ? "• (Friz holatida)" : ""}`;
-        }
+        const todayNum = new Date().getDate();
+        if (counterBadge) counterBadge.textContent = `${days.length} / 31`;
         let html = "";
         for (let d = 1; d <= 31; d++) {
-          html += `<div class="cal-day ${days.includes(d) ? "active" : ""}">${d}</div>`;
+          const isToday = d === todayNum;
+          const isMarked = days.includes(d);
+          const cls = isToday ? "cal-day today" : (isMarked ? "cal-day active" : "cal-day");
+          html += `<div class="${cls}" onclick="toggleCalendarDay(${d})">${d}</div>`;
         }
         calGrid.innerHTML = html;
       }
@@ -1029,13 +1285,38 @@
                 ${usr.frozen ? " • ❄️ Friz" : ""} ${usr.blocked ? " • ⛔ Bloklangan" : ""}
               </div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn btn-soft" style="padding:7px 11px; font-size:0.8rem;" onclick="adjustUser(${idx}, 1, 10)">+1 Coin / +10 Pts</button>
+              <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem;" onclick="adjustUser(${idx}, -1, -10)">-1 / -10</button>
               <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:0.8rem;" onclick="toggleFreeze(${idx})">${usr.frozen ? "Frizni yechish" : "Friz qo‘yish"}</button>
               <button type="button" class="btn btn-danger" style="padding:7px 11px; font-size:0.8rem;" onclick="toggleBlock(${idx})">${usr.blocked ? "Blokdan chiqarish" : "Bloklash"}</button>
             </div>
           </div>
         `).join("");
+      }
+
+      const admLessons = document.getElementById("adminLessonsBox");
+      if (admLessons) {
+        const all = [];
+        db.courses.forEach(c => {
+          c.lessons.forEach(l => all.push({ courseId: c.id, courseTitle: c.title, lesson: l }));
+        });
+        if (!all.length) {
+          admLessons.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Hali darslar qo‘shilmagan.</div>`;
+        } else {
+          admLessons.innerHTML = all.map(item => `
+            <div class="lb-row">
+              <div>
+                <span style="font-size:0.78rem; font-weight:700; color:var(--accent);">${esc(item.courseTitle)}</span>
+                <div><strong>${esc(item.lesson.title)}</strong></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;" onclick="openLesson('${item.courseId}', '${item.lesson.id}')">Ochish</button>
+                <button type="button" class="btn btn-danger" style="padding:7px 12px; font-size:0.8rem;" onclick="deleteLesson('${item.courseId}', '${item.lesson.id}')">O‘chirish</button>
+              </div>
+            </div>
+          `).join("");
+        }
       }
 
       const invBox = document.getElementById("inviteUrlBox");
@@ -1073,11 +1354,21 @@
       saveDb();
     }
 
+    function bonusAllStudents() {
+      db.users.forEach(usr => {
+        if (!usr.blocked) {
+          usr.coins = (usr.coins || 0) + 1;
+          usr.points = (usr.points || 0) + 20;
+        }
+      });
+      saveDb();
+    }
+
     function adjustUser(idx, addCoins, addPts) {
       const usr = db.users[idx];
       if (!usr) return;
-      usr.coins = (usr.coins || 0) + addCoins;
-      usr.points = (usr.points || 0) + addPts;
+      usr.coins = Math.max(0, (usr.coins || 0) + addCoins);
+      usr.points = Math.max(0, (usr.points || 0) + addPts);
       saveDb();
     }
 
@@ -1092,6 +1383,13 @@
       const usr = db.users[idx];
       if (!usr) return;
       usr.blocked = !usr.blocked;
+      saveDb();
+    }
+
+    function deleteLesson(courseId, lessonId) {
+      const c = db.courses.find(x => x.id === courseId);
+      if (!c) return;
+      c.lessons = c.lessons.filter(l => l.id !== lessonId);
       saveDb();
     }
 
@@ -1112,6 +1410,9 @@
       const l = course?.lessons.find(x => x.id === lessonId);
       if (!course || !l) return;
 
+      const bar = document.getElementById("lessonProgressBar");
+      if (bar) bar.style.width = "50%";
+
       const opts = (l.quiz?.options || []).map((o, i) => `
         <label style="display:flex; gap:8px; align-items:center; margin-top:8px; cursor:pointer;">
           <input type="radio" name="qOpt" id="qo-${i}" value="${esc(o)}" />
@@ -1122,7 +1423,7 @@
       document.getElementById("lessonDetailBox").innerHTML = `
         <div class="block-box">
           <div style="font-size:0.8rem; color:var(--accent); font-weight:800;">${esc(course.title)}</div>
-          <h2 style="margin-top:4px;">${esc(l.title)}</h2>
+          <h2 style="margin-top:4px; color:var(--navy);">${esc(l.title)}</h2>
           ${renderVideo(l.video)}
         </div>
 
@@ -1136,21 +1437,55 @@
           <div id="quizOut" style="margin-top:10px; font-weight:700;"></div>
         </div>
 
-        <div class="block-box">
-          <h3>Amaliy mashg‘ulot</h3>
-          <p style="margin-top:8px;">${esc(l.practice)}</p>
-          <div class="field" style="margin-top:10px;">
-            <textarea id="pracInput" placeholder="Bajarilgan mashg‘ulot natijasini yozing..."></textarea>
+        <div class="practice-card">
+          <div class="practice-title">Amaliy vazifa</div>
+          <div class="practice-prompt">${esc(l.practice)}</div>
+          <div class="field" style="max-width:600px; margin:0 auto 16px;">
+            <textarea id="pracInput" placeholder="Bajarilgan mashg‘ulot javobi yoki izohini yozing..." oninput="refreshContinueState()"></textarea>
           </div>
-          <button type="button" class="btn btn-primary" onclick="checkPractice()">Topshirish</button>
-          <div id="pracOut" style="margin-top:10px; font-weight:700;"></div>
+          <div id="pracOut" style="text-align:center; margin-bottom:14px; font-weight:700;"></div>
+          <div style="max-width:540px; margin:0 auto;">
+            <button type="button" class="btn-continue" id="continueLessonBtn" onclick="submitPracticeAndContinue()">Davom etish</button>
+          </div>
         </div>
       `;
 
-      ["login", "home", "courses", "lesson", "mentor", "leaderboard", "streak", "add", "admin"].forEach(p => {
+      ["login", "home", "courses", "lesson", "mentor", "leaderboard", "add", "admin"].forEach(p => {
         const el = document.getElementById("page-" + p);
         if (el) el.style.display = p === "lesson" ? "block" : "none";
       });
+      renderAll();
+    }
+
+    function refreshContinueState() {
+      const val = (document.getElementById("pracInput")?.value || "").trim();
+      const btn = document.getElementById("continueLessonBtn");
+      if (btn) btn.classList.toggle("ready", val.length >= 3);
+    }
+
+    function submitPracticeAndContinue() {
+      const val = (document.getElementById("pracInput")?.value || "").trim();
+      const out = document.getElementById("pracOut");
+      const bar = document.getElementById("lessonProgressBar");
+      if (!out) return;
+
+      if (val.length < 3) {
+        out.style.color = "var(--red)";
+        out.textContent = "Davom etish uchun amaliy vazifa javobini yozing.";
+        return;
+      }
+
+      const u = currentUser();
+      if (u) {
+        u.coins = (u.coins || 0) + 1;
+        u.points = (u.points || 0) + 15;
+        bumpStreak(u);
+        saveDb();
+      }
+      if (bar) bar.style.width = "100%";
+      out.style.color = "var(--green)";
+      out.textContent = "Amaliy vazifa qabul qilindi! +1 Coin, +15 Points";
+      playMp3("task-done.mp3");
     }
 
     function checkQuiz(courseId, lessonId) {
@@ -1181,26 +1516,7 @@
       }
       out.style.color = "var(--green)";
       out.textContent = "To‘g‘ri javob!";
-    }
-
-    function checkPractice() {
-      const val = (document.getElementById("pracInput")?.value || "").trim();
-      const out = document.getElementById("pracOut");
-      if (!out) return;
-      if (val.length < 5) {
-        out.style.color = "var(--red)";
-        out.textContent = "Amaliy javobni batafsilroq yozing.";
-        return;
-      }
-      const u = currentUser();
-      if (u) {
-        u.coins = (u.coins || 0) + 1;
-        u.points = (u.points || 0) + 15;
-        bumpStreak(u);
-        saveDb();
-      }
-      out.style.color = "var(--green)";
-      out.textContent = "Amaliy mashg‘ulot qabul qilindi!";
+      playMp3("task-done.mp3");
     }
 
     function createLesson(e) {
@@ -1330,20 +1646,6 @@
       if (cid === "ai-core") playMp3("ai-intro.mp3");
     };
 
-    const _checkQuiz = checkQuiz;
-    checkQuiz = function(cid, lid) {
-      const prev = currentUser()?.points || 0;
-      _checkQuiz(cid, lid);
-      if ((currentUser()?.points || 0) > prev) playMp3("task-done.mp3");
-    };
-
-    const _checkPractice = checkPractice;
-    checkPractice = function() {
-      const prev = currentUser()?.points || 0;
-      _checkPractice();
-      if ((currentUser()?.points || 0) > prev) playMp3("task-done.mp3");
-    };
-
     function esc(s) {
       return String(s || "")
         .replace(/&/g, "&amp;")
@@ -1352,6 +1654,7 @@
         .replace(/"/g, "&quot;");
     }
 
+    initSnow();
     go(db.loggedIn ? "home" : "login");
   </script>
 </body>
