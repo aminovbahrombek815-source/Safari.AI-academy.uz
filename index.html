@@ -224,7 +224,7 @@
 
     .course-img {
       width: 100%;
-      height: 130px;
+      height: 136px;
       object-fit: cover;
       display: block;
       background: #0f172a;
@@ -232,6 +232,32 @@
 
     .course-body {
       padding: 14px;
+    }
+
+    .soon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .soon-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .soon-badge {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border: 1px solid #fed7aa;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
 
     .streak-box {
@@ -437,7 +463,7 @@
     }
 
     @media (max-width: 900px) {
-      .grid-main, .courses-two {
+      .grid-main, .courses-two, .soon-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -459,7 +485,7 @@
         <button type="button" class="nav-item" data-p="courses" onclick="goPage('courses')">Mening kurslarim</button>
         <button type="button" class="nav-item" data-p="mentor" onclick="goPage('mentor')">Mentor</button>
         <button type="button" class="nav-item" data-p="rating" onclick="goPage('rating')">Reyting</button>
-        <button type="button" class="nav-item" data-p="+ Mavzu qo'shish" onclick="goPage('add-topic')">+ Mavzu qo'shish</button>
+        <button type="button" class="nav-item" data-p="add-topic" onclick="goPage('add-topic')">+ Mavzu qo'shish</button>
         <button type="button" class="nav-item" data-p="admin" onclick="goPage('admin')">Admin panel</button>
         <button type="button" class="nav-item" data-p="friends" onclick="goPage('friends')">Do'stlar</button>
       </nav>
@@ -508,7 +534,7 @@
           </div>
         </div>
 
-        <!-- ALOHIDA 2 KURS -->
+        <!-- ALOHIDA 2 KURS VA AVVALGI RASMLAR -->
         <div class="courses-two">
           <div class="course-card">
             <img
@@ -547,18 +573,39 @@
           </div>
         </div>
 
-        <!-- PASTKI BO'SH JOYNI TO'LDIRUVCHI REYTING VA DARS HOLATI -->
+        <!-- PASTKI BO'SH JOY: REYTING VA TEZ KUNDA BLOKLARI -->
         <div class="card">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
             <strong style="font-size: 16px;">O‘quvchilar Reytingi</strong>
             <button type="button" class="btn-light" onclick="goPage('rating')">Barchasi →</button>
           </div>
           <div id="homeTopRatings"></div>
+
+          <div style="margin-top: 16px;">
+            <strong style="font-size: 15px;">Tez kunda</strong>
+            <div class="soon-grid">
+              <div class="soon-box">
+                <span class="soon-badge">Tez kunda</span>
+                <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Bot loyihalari</div>
+                <div style="font-size: 12px; color: var(--muted);">Tayyor bot shablonlari va yangi amaliy darslar.</div>
+              </div>
+              <div class="soon-box">
+                <span class="soon-badge">Tez kunda</span>
+                <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">AI ustaxona</div>
+                <div style="font-size: 12px; color: var(--muted);">Kuchli promptlar va avtomatlashtirish mashqlari.</div>
+              </div>
+              <div class="soon-box">
+                <span class="soon-badge">Tez kunda</span>
+                <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Sertifikat va musobaqa</div>
+                <div style="font-size: 12px; color: var(--muted);">Eng faol o‘quvchilar uchun maxsus bosqichlar.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
+      <!-- O'NG USTUN (DOIM JOYIDA TURADI) -->
       <div class="col-gap">
-        <!-- KUN KETMA-KET -->
         <div class="card streak-box">
           <div class="streak-ring" id="streakNum">1</div>
           <div style="font-weight: 800; font-size: 15px;">Kun ketma-ket</div>
@@ -572,7 +619,6 @@
           </div>
         </div>
 
-        <!-- MENTOR YORDAMI -->
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
@@ -589,11 +635,10 @@
           </button>
         </div>
 
-        <!-- DO'STINGIZNI TAKLIF QILING -->
         <div class="card">
           <div style="font-weight: 800; font-size: 15px; margin-bottom: 4px;">Do‘stingizni taklif qiling +1000 coin</div>
           <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
-            Do‘stlarni qo‘shmaguncha coin berilmaydi. Do‘st qo‘shilganda ham coin tushmasa, adminga yozing.
+            Do‘stlarni qo‘shmaguncha coin berilmaydi. Do‘st qo‘shilganda ham coin berilmasa, adminga yozing.
           </p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; text-align: center;">
             <div style="background: var(--soft); border: 1px solid var(--border); padding: 8px; border-radius: 10px;">
@@ -684,7 +729,6 @@
           <button type="button" class="step-btn" id="btnTabPractice" onclick="setStep('practice')">3. Amaliy mashg‘ulot</button>
         </div>
 
-        <!-- 1. VIDEO -->
         <div id="panelVideo">
           <img id="detailLessonImg" src="" alt="Dars rasmi" style="width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; margin-bottom: 12px;" />
           <p id="detailLessonDesc" style="font-size: 14px; color: #334155; margin-bottom: 12px;"></p>
@@ -692,7 +736,6 @@
           <button type="button" class="btn-orange" onclick="finishVideoStep()">Videoni ko‘rdim — Testga o‘tish →</button>
         </div>
 
-        <!-- 2. TEST (10 MINUT + JAVOBLARNI KO'RIB CHIQISH) -->
         <div id="panelTest" class="hidden">
           <div id="testQuizArea"></div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
@@ -702,7 +745,6 @@
           <div id="testAnswerReview" style="margin-top: 14px;"></div>
         </div>
 
-        <!-- 3. AMALIY MASHG'ULOT -->
         <div id="panelPractice" class="hidden">
           <p id="detailPracticeDesc" style="font-size: 14px; color: #334155; margin-bottom: 12px;"></p>
           <div class="form-field">
@@ -782,7 +824,7 @@
         </form>
 
         <div id="friendCoinRuleBox" style="padding: 12px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; font-size: 13px; margin-bottom: 12px;">
-          Hozircha do‘st qo‘shilmagan — <strong>0 coin</strong>.
+          Do‘stlarni qo‘shmaguncha coin berilmaydi — <strong>0 coin</strong>.
         </div>
 
         <div id="addedFriendsList"></div>
@@ -861,7 +903,7 @@
   </main>
 
   <script>
-    const DB_KEY = "safari_academy_clean_v1";
+    const DB_KEY = "safari_academy_pro_v1";
 
     const INITIAL_DB = {
       active: true,
@@ -948,13 +990,11 @@
     let curLessonIdx = 0;
     let curStep = "video";
 
-    // 10 daqiqa (600 soniya) test vaqti
     let secLeft = 600;
     let clockId = null;
     let chosenOpt = null;
     let testDone = false;
 
-    // Mentor chat (har kirganda tozalanadi)
     let mentorMode = "telegram";
     let chatList = [];
 
@@ -1001,7 +1041,6 @@
       });
 
       if (page === "mentor") {
-        // Boshqa sahifadan mentorga kirganda suhbat tozalanadi
         chatList = [];
         renderChat();
         document.getElementById("page-mentor").classList.remove("hidden");
@@ -1185,12 +1224,11 @@
       `;
     }
 
-    // STREAK / CALENDAR
     function toggleStreakCalendar() {
       const wrap = document.getElementById("streakCalWrap");
       const txt = document.getElementById("streakStatusText");
       wrap.classList.toggle("hidden");
-      txt.textContent = "Kalendar ochildi. Darslar bajarilgan kunlar belgilab boriladi.";
+      txt.textContent = "Kalendar ochildi.";
 
       const heads = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Yk"];
       let html = heads.map((h) => `<div class="cal-head">${h}</div>`).join("");
@@ -1201,7 +1239,6 @@
       document.getElementById("streakCalGrid").innerHTML = html;
     }
 
-    // MENTOR
     function setMentorMode(mode) {
       mentorMode = mode;
       document.getElementById("tabBotMode").className = mode === "telegram" ? "btn-orange" : "btn-light";
@@ -1232,8 +1269,8 @@
       if (!chatList.length) {
         win.innerHTML = `<div class="bubble bot">${
           mentorMode === "telegram"
-            ? "Telegram bot bo‘limidasiz. @BotFather, token, buyruqlar va bot kodlari bo‘yicha savol bering."
-            : "Sun’iy intellekt bo‘limidasiz. Promptlar va AI vositalari bo‘yicha savol bering."
+            ? "Telegram bot bo‘limidasiz. @BotFather, token, buyruqlar va bot skriptlari bo‘yicha savol bering."
+            : "Sun’iy intellekt bo‘limidasiz. Savolingizni yozing."
         }</div>`;
         return;
       }
@@ -1244,7 +1281,12 @@
     }
 
     function replyFromMentor(raw) {
-      const q = String(raw || "").toLowerCase();
+      const text = String(raw || "").trim();
+      const q = text.toLowerCase();
+
+      if (/^(salom|assalom|assalomu alaykum|hi|hello)$/i.test(q)) {
+        return "Assalomu alaykum! Qanday savolingiz bor?";
+      }
 
       if (
         mentorMode === "telegram" &&
@@ -1256,28 +1298,27 @@
       if (mentorMode === "telegram") {
         if (q.includes("botfather") || q.includes("token") || q.includes("skript") || q.includes("kod") || q.includes("buyruq")) {
           return `@BotFather skripti va bot sozlash tartibi:
-1. Telegramda @BotFather ga kirib /newbot yuboring.
-2. Bot nomi va username (_bot bilan tugaydigan) kiriting — TOKEN beriladi.
+1. @BotFather ga kirib /newbot yuboring.
+2. Bot nomi va _bot bilan tugaydigan username kiriting — TOKEN beriladi.
 3. Buyruqlar skripti (/setcommands):
 start - Botni ishga tushirish
 help - Yordam
 4. Asosiy skript (JS):
 const BOT_TOKEN = "TOKEN_SHU_YERGA";
-// getUpdates yoki webhook orqali xabar qabul qilib, sendMessage bilan javob yuboriladi.`;
+// sendMessage orqali foydalanuvchiga javob yuboriladi.`;
         }
         if (q.includes("start")) {
-          return "/start buyrug‘i foydalanuvchi botga birinchi kirganda ishlaydi va salomlashuv hamda asosiy menyuni chiqaradi.";
+          return "/start buyrug‘i botga kirilganda ishga tushadi va salomlashuv hamda asosiy menyuni chiqaradi.";
         }
-        return `Telegram bot bo‘yicha savolingizga javob ("${esc(raw)}"): botni @BotFather orqali yaratib, token olgach kod/skript orqali /start va tugmalarni ulaysiz. Qaysi qismini batafsil ko‘rsatay?`;
+        return `Telegram bot bo‘yicha savolingizga javob: "${esc(text)}" yuzasidan botni @BotFather orqali yaratib, token olgach kod/skript orqali buyruq va tugmalarni ulaysiz.`;
       }
 
       if (q.includes("prompt")) {
-        return "Kuchli prompt yozishda vazifa, rol va kutilayotgan natija formatini aniq yozing — shunda AI sizga aniq va tayyor natija beradi.";
+        return "Aniq prompt yozish uchun vazifa, kontekst va kutilayotgan natijani tushunarli qilib yozing.";
       }
-      return `Sun’iy intellekt bo‘yicha savolingizga javob ("${esc(raw)}"): vazifani aniq ta’riflang, men sizga to‘g‘ri prompt va yechimni ko‘rsataman.`;
+      return `Sun’iy intellekt bo‘yicha savolingizga javob: "${esc(text)}" yuzasidan aniq va foydali natija olish uchun so‘rovingizni batafsilroq yozing.`;
     }
 
-    // FRIENDS
     function copyRef() {
       const box = document.getElementById("refLinkBox");
       if (!box) return;
@@ -1296,7 +1337,6 @@ const BOT_TOKEN = "TOKEN_SHU_YERGA";
       refreshUI();
     }
 
-    // ADD TOPIC
     function saveNewTopic(e) {
       e.preventDefault();
       const c = document.getElementById("topicCourse").value;
@@ -1333,7 +1373,6 @@ const BOT_TOKEN = "TOKEN_SHU_YERGA";
       refreshUI();
     }
 
-    // VOICE
     function speakText(txt) {
       try {
         window.speechSynthesis?.cancel();
@@ -1376,7 +1415,7 @@ const BOT_TOKEN = "TOKEN_SHU_YERGA";
         ruleBox.innerHTML =
           fCount === 0
             ? "Do‘stlarni qo‘shmaguncha coin berilmaydi — <strong>0 coin</strong>."
-            : `<strong>${fCount} ta do‘st</strong> qo‘shildi. Coin qo‘shilmagan bo‘lsa, <strong>adminga yozing</strong> (+998 87 349 50 30 / @Safari_ai_academy).`;
+            : `<strong>${fCount} ta do‘st</strong> qo‘shildi. Coin berilmagan bo‘lsa, <strong>adminga yozing</strong> (+998 87 349 50 30 / @Safari_ai_academy).`;
       }
 
       const fList = document.getElementById("addedFriendsList");
