@@ -45,6 +45,7 @@
       cursor: pointer;
     }
 
+    /* TOPBAR */
     .topbar {
       position: sticky;
       top: 0;
@@ -154,6 +155,7 @@
       font-weight: 700;
     }
 
+    /* MAIN */
     .wrap {
       max-width: 1240px;
       margin: 0 auto;
@@ -489,7 +491,7 @@
   </header>
 
   <main class="wrap">
-    <!-- KIRISH -->
+    <!-- KIRISH VA PAROL -->
     <section id="view-login" class="hidden" style="max-width: 420px; margin: 40px auto;">
       <div class="card">
         <h2 style="font-size: 20px; margin-bottom: 12px;">Safari Academy’ga kirish</h2>
@@ -501,6 +503,10 @@
           <div class="field">
             <label>Telefon raqam</label>
             <input type="text" id="loginPhone" value="+998 87 349 50 30" required />
+          </div>
+          <div class="field">
+            <label>Parol</label>
+            <input type="password" id="loginPassword" placeholder="Parolni kiriting" required />
           </div>
           <button type="submit" class="btn-primary" style="width: 100%;">Kirish</button>
         </form>
@@ -887,7 +893,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "safari_academy_state_v1";
+    const STORAGE_KEY = "safari_academy_state_v2";
 
     const DEFAULT_STATE = {
       loggedIn: true,
@@ -1047,6 +1053,7 @@
       state.user.name = document.getElementById("loginName").value.trim() || "Aminov Bahrombek";
       state.user.phone = document.getElementById("loginPhone").value.trim() || "+998 87 349 50 30";
       state.loggedIn = true;
+      document.getElementById("loginPassword").value = "";
       saveState();
       openPage("home");
     }
