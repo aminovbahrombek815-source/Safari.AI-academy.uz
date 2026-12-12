@@ -7,105 +7,642 @@
   <title>Safari Academy</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f7fa;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
       --accent: #ff5b14;
+      --accent-2: #f97316;
       --accent-soft: #fff4ed;
       --accent-border: #fed7aa;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
       --green: #16a34a;
       --red: #dc2626;
-      --radius: 18px;
-      --shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 91, 20, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.06), transparent 36%),
+        var(--bg);
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
+      overflow-x: hidden;
     }
+
+    #snowLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -28px;
+      color: #93c5fd;
+      user-select: none;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
+      50% { transform: translate3d(14px, 50vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-10px, 105vh, 0) rotate(360deg); }
+    }
+
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: #ffffff; border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
+
     .topbar {
-      max-width: 1240px; margin: 0 auto; padding: 10px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; cursor: pointer; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--accent-border); background: var(--accent-soft);
-      display: flex; align-items: center; justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
+
     .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-list { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .nav-btn {
-      padding: 6px 10px; border-radius: 10px; border: 1px solid transparent;
-      background: transparent; color: #334155; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      padding: 7px 11px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
     }
-    .nav-btn:hover, .nav-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
     .stat-pill {
-      padding: 5px 10px; border-radius: 999px; background: var(--surface-soft);
-      border: 1px solid var(--line); font-size: 0.78rem; font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 800;
     }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 18px 80px; }
+
+    .streak-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-border);
+      background: linear-gradient(135deg, #ff5b14 0%, #f97316 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      box-shadow: 0 6px 14px rgba(255, 91, 20, 0.24);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 20;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+    }
+
     .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 11px; border: none; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
     }
-    .btn-primary { background: linear-gradient(135deg, #ff5b14, #f97316); color: #fff; }
-    .btn-audio { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
-    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .main-grid { display: grid; grid-template-columns: 1.65fr 0.95fr; gap: 18px; align-items: start; }
-    .stack { display: flex; flex-direction: column; gap: 14px; }
-    .course-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff5b14 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 7px 16px rgba(255, 91, 20, 0.22);
     }
-    .course-card:hover { border-color: var(--accent); }
-    .course-img { width: 100%; height: 155px; object-fit: cover; display: block; background: var(--accent-soft); }
-    .course-body { padding: 13px 14px; }
-    .cp-line { display: flex; gap: 10px; margin-top: 4px; font-weight: 800; font-size: 0.8rem; color: var(--accent); }
+
+    .btn-audio {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 34px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .lang-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .lang-item {
+      padding: 8px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .lang-item.active {
+      background: linear-gradient(135deg, #ff5b14, #f97316);
+      color: #fff;
+      border-color: transparent;
+    }
+
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 12px; border-radius: 11px;
-      border: 1px solid var(--line); background: var(--surface-soft); font-size: 0.88rem;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 0.9rem;
+      font-family: inherit;
     }
+
     .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-wrap input { padding-right: 38px; }
-    .eye-btn { position: absolute; right: 8px; border: none; background: transparent; cursor: pointer; font-size: 0.95rem; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-    .cal-day { padding: 8px 2px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-soft); text-align: center; font-weight: 700; font-size: 0.8rem; }
-    .cal-day.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .pass-wrap input { padding-right: 40px; }
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.68fr 0.92fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .left-stack, .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .coin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .courses-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-course-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mini-course-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .mini-thumb {
+      width: 58px;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .task-card:hover { border-color: var(--accent); }
+
+    .streak-widget {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .ring-diagram {
+      position: relative;
+      width: 226px;
+      height: 226px;
+      margin: 6px auto 12px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 54px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .ring-day {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      transform: translate(-50%, -50%);
+    }
+
+    .ring-day.active {
+      background: #fff4ed;
+      border-color: #fdba74;
+      color: var(--accent);
+    }
+
+    .mini-stats-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 6px;
+      margin-bottom: 10px;
+    }
+
+    .challenge-strip {
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .side-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .soft-note-box {
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      color: #334155;
+      margin: 10px 0;
+    }
+
+    .invite-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .invite-box {
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      border-radius: 13px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .course-inner-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    .course-orange-banner {
+      background: linear-gradient(135deg, #ff5b14 0%, #f97316 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 24px rgba(255, 91, 20, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .prog-bar-line {
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .prog-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff5b14, #f97316);
+      border-radius: 999px;
+    }
+
+    .practice-item-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .practice-item-row:hover { border-color: var(--accent); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .invite-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+      text-align: center;
+    }
+
+    .share-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .share-tile {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .mentor-float-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      width: 350px;
+      max-width: calc(100vw - 36px);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 20px 46px rgba(15, 23, 42, 0.2);
+      z-index: 110;
+      display: none;
+      overflow: hidden;
+    }
+
+    .chat-area {
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .m-user {
+      align-self: flex-end;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      max-width: 85%;
+    }
+
+    .m-bot {
+      align-self: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      max-width: 85%;
+      white-space: pre-line;
+    }
+
     .lb-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-soft); margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      margin-bottom: 8px;
     }
-    .chat-box { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
-    .msg-u { align-self: flex-end; background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 9px 12px; border-radius: 12px; max-width: 85%; font-size: 0.88rem; }
-    .msg-b { align-self: flex-start; background: var(--surface-soft); border: 1px solid var(--line); padding: 10px 12px; border-radius: 12px; max-width: 85%; font-size: 0.88rem; white-space: pre-line; }
-    .float-scroll { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-direction: column; gap: 8px; }
+
+    .float-scroll {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .float-btn {
-      width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--accent-border);
-      background: #fff; color: var(--accent); font-weight: 900; cursor: pointer; box-shadow: var(--shadow);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--accent-border);
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
     }
-    @media (max-width: 900px) { .main-grid, .grid-2 { grid-template-columns: 1fr; } }
+
+    @media (max-width: 960px) {
+      .dash-grid, .courses-strip, .course-inner-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
+  <div id="snowLayer" aria-hidden="true"></div>
+
   <header id="topBar" style="display:none;">
     <div class="topbar">
       <div class="brand" onclick="go('home')">
@@ -115,37 +652,41 @@
           <div style="font-size:0.7rem; color:var(--accent); font-weight:700;">Bilim bilan kelajak sari!</div>
         </div>
       </div>
+
       <nav class="nav-list">
         <button type="button" class="nav-btn active" id="n-home" onclick="go('home')">Bosh sahifa</button>
         <button type="button" class="nav-btn" id="n-courses" onclick="go('courses')">Mening kurslarim</button>
-        <button type="button" class="nav-btn" id="n-mentor" onclick="go('mentor')">Mentor</button>
+        <button type="button" class="nav-btn" id="n-mentor" onclick="openMentorDrawer()">Mentor</button>
         <button type="button" class="nav-btn" id="n-leaderboard" onclick="go('leaderboard')">Reyting</button>
         <button type="button" class="nav-btn" id="n-add" onclick="go('add')">+ Mavzu qo‘shish</button>
         <button type="button" class="nav-btn" id="n-admin" onclick="go('admin')">Admin panel</button>
-        <button type="button" class="nav-btn" id="n-friends" onclick="go('friends')">Do‘stlar</button>
-        <button type="button" class="btn btn-audio" style="padding:6px 10px; font-size:0.76rem;" onclick="playSound('courses-intro.mp3.wav')">🔊 Ovoz</button>
+        <button type="button" class="btn btn-audio" style="padding:6px 10px; font-size:0.76rem;" onclick="playMp3('courses-intro.mp3.wav')">🔊 Ovoz</button>
         <span class="stat-pill" id="topCoins">🪙 0</span>
         <span class="stat-pill" id="topPoints">⚡ 0</span>
         <span class="stat-pill" id="topUser"></span>
-        <span class="stat-pill" id="topStreak">🔥 0 kun</span>
+        <button type="button" class="streak-circle-btn" onclick="go('home')">
+          <span>🔥</span>
+          <span id="topStreakNum">0</span>
+        </button>
         <button type="button" class="nav-btn" onclick="logout()">Chiqish</button>
       </nav>
     </div>
   </header>
 
-  <!-- KIRISH -->
-  <section class="wrap" id="page-login" style="max-width:420px; margin-top:28px;">
-    <div class="card">
-      <div style="text-align:center; margin-bottom:14px;">
-        <img src="logo.jpg" alt="Safari Academy" style="width:76px; height:76px; border-radius:18px; object-fit:cover; border:2px solid var(--accent-border);" onerror="this.style.display='none';" />
-        <h1 style="font-size:1.45rem; font-weight:900; margin-top:8px;">SAFARI ACADEMY</h1>
+  <section id="page-login">
+    <div class="login-box">
+      <div style="text-align:center;">
+        <img src="logo.jpg" alt="Safari Academy" style="width:78px; height:78px; border-radius:20px; object-fit:cover; border:2px solid var(--accent-border);" onerror="this.style.display='none';" />
+        <h1 style="font-size:1.5rem; font-weight:900; margin-top:8px;">SAFARI ACADEMY</h1>
         <p style="color:var(--muted); font-size:0.86rem;">Bilim bilan kelajak sari!</p>
       </div>
-      <div class="grid-2" style="grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px;">
-        <button type="button" class="btn btn-primary" id="lang-uz" onclick="setLang('uz')">O‘zbek</button>
-        <button type="button" class="btn btn-outline" id="lang-ru" onclick="setLang('ru')">Русский</button>
-        <button type="button" class="btn btn-outline" id="lang-en" onclick="setLang('en')">English</button>
+
+      <div class="lang-3">
+        <button type="button" class="lang-item active" id="l-uz" onclick="setLang('uz')">O‘zbek</button>
+        <button type="button" class="lang-item" id="l-ru" onclick="setLang('ru')">Русский</button>
+        <button type="button" class="lang-item" id="l-en" onclick="setLang('en')">English</button>
       </div>
+
       <form onsubmit="doLogin(event)">
         <div class="field">
           <label id="lblPhone">Telefon raqami</label>
@@ -159,73 +700,146 @@
           </div>
         </div>
         <div id="loginErr" style="color:var(--red); font-size:0.82rem; font-weight:700; margin-bottom:8px;"></div>
-        <button type="submit" class="btn btn-primary" id="btnLogin" style="width:100%;">→ Kirish</button>
+        <button type="submit" class="btn btn-primary" id="btnEnter" style="width:100%;">→ Kirish</button>
       </form>
     </div>
   </section>
 
-  <!-- BOSH SAHIFA -->
   <section class="wrap" id="page-home" style="display:none;">
-    <div class="main-grid">
-      <div class="stack">
-        <div class="card">
-          <div style="font-size:0.82rem; color:var(--muted); font-weight:700;" id="homeGreeting">Salom</div>
-          <h1 style="font-size:1.32rem; margin-top:2px;">Darslarga tayyormisiz? Darslarni bajaring</h1>
-          <p style="color:var(--muted); font-size:0.84rem; margin:4px 0 12px;">Safari Academy • Mentor: Aminov Bahrombek</p>
+    <div class="dash-grid">
+      <div class="left-stack">
+        <div class="welcome-card">
+          <div>
+            <div style="font-size:0.84rem; color:var(--muted); font-weight:700;" id="homeSalom">Salom</div>
+            <h1 style="font-size:1.45rem; font-weight:900; margin-top:2px;">Imkoniyatlar sizni kutmoqda</h1>
+            <p style="color:var(--muted); font-size:0.86rem; margin-top:3px;" id="homeReadyLine">
+              Darslarga tayyormisiz? 1 ta amaliyot tayyor turibdi
+            </p>
+            <div class="coin-chip">🪙 +25 coin</div>
+          </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="go('courses')">Mening kurslarim</button>
-            <button type="button" class="btn btn-audio" onclick="playSound('welcome.mp3.wav')">🔊 Ovozni eshitish</button>
+            <button type="button" class="btn btn-primary" onclick="openCourseView('tg')">Darsni boshlash</button>
+            <button type="button" class="btn btn-audio" onclick="playMp3('welcome.mp3.wav')">🔊 Ovoz</button>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="course-card" onclick="openCourseOnly('tg')">
-            <img src="tg-bot.jpg" alt="Telegram bot" class="course-img" onerror="this.src='logo.jpg';" />
-            <div class="course-body">
-              <strong>Telegram bot</strong>
-              <div class="cp-line" id="hTgStat"></div>
-              <button type="button" class="btn btn-audio" style="padding:4px 9px; font-size:0.72rem; margin-top:8px;" onclick="event.stopPropagation(); playSound('tg-bot-intro.mp3.wav')">🔊 Ovoz</button>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-weight:800; font-size:0.95rem;">Mening kurslarim <span class="stat-pill">3</span></div>
+          <span style="font-size:0.78rem; color:var(--muted);">Yon tomonga suring</span>
+        </div>
+
+        <div class="courses-strip">
+          <div class="mini-course-card" onclick="openCourseView('tg')">
+            <div class="mini-thumb">
+              <img src="tg-bot.jpg" alt="Telegram Bot" onerror="this.src='logo.jpg';" />
+            </div>
+            <div>
+              <strong style="font-size:0.9rem; display:block;">Telegram Bot</strong>
+              <span style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="stripTgInfo">0% • Jarayonda</span>
             </div>
           </div>
 
-          <div class="course-card" onclick="openCourseOnly('ai')">
-            <img src="ai.jpg" alt="Sun’iy intellekt" class="course-img" onerror="this.src='logo.jpg';" />
-            <div class="course-body">
-              <strong>Sun’iy intellekt</strong>
-              <div class="cp-line" id="hAiStat"></div>
-              <button type="button" class="btn btn-audio" style="padding:4px 9px; font-size:0.72rem; margin-top:8px;" onclick="event.stopPropagation(); playSound('ai-intro.mp3.wav')">🔊 Ovoz</button>
+          <div class="mini-course-card" onclick="openCourseView('ai')">
+            <div class="mini-thumb">
+              <img src="ai.jpg" alt="Sun’iy Intellekt" onerror="this.src='logo.jpg';" />
             </div>
+            <div>
+              <strong style="font-size:0.9rem; display:block;">Sun’iy Intellekt</strong>
+              <span style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="stripAiInfo">0% • Jarayonda</span>
+            </div>
+          </div>
+
+          <div class="mini-course-card" onclick="go('courses')">
+            <div class="mini-thumb">
+              <span style="font-size:1.3rem;">🚀</span>
+            </div>
+            <div>
+              <strong style="font-size:0.9rem; display:block;">Tez kunda</strong>
+              <span style="font-size:0.76rem; color:var(--muted); font-weight:700;">Yangi modul • Tez kunda</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px;">Bugungi vazifalarim</div>
+          <div class="task-card" onclick="openCourseView('tg')">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="mini-thumb"><img src="tg-bot.jpg" alt="Amaliyot" onerror="this.src='logo.jpg';" /></div>
+              <div>
+                <strong style="font-size:0.92rem; display:block;">Telegram Bot</strong>
+                <span style="font-size:0.8rem; color:var(--muted);">Telegram bot. Kirish darsi</span>
+              </div>
+            </div>
+            <span class="stat-pill" style="background:#fffbeb; border-color:#fde68a; color:#b45309;">🪙 +25 coin</span>
           </div>
         </div>
       </div>
 
-      <div class="stack">
-        <div class="card" style="text-align:center;">
-          <div style="font-size:1.5rem; font-weight:900; color:var(--accent);" id="hStreakVal">🔥 0 kun</div>
-          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Dars bajarilganda 1-kun strik yonadi</div>
-          <button type="button" class="btn btn-outline" style="width:100%;" onclick="toggleCalendar()">Kalendarni ko‘rish</button>
-          <div id="calWrap" style="display:none;">
-            <div class="cal-grid" id="calDays"></div>
+      <div class="right-stack">
+        <div class="streak-widget">
+          <div class="ring-diagram" id="ringDiagram">
+            <div class="ring-center">
+              <span style="font-size:1.35rem;">🔥</span>
+              <strong style="font-size:1.45rem; font-weight:900;" id="ringStreakNum">0</strong>
+              <span style="font-size:0.74rem; color:var(--muted); font-weight:700;">Kun ketma-ket</span>
+            </div>
+          </div>
+
+          <div class="mini-stats-split">
+            <div style="border-right:1px solid var(--line);">
+              <strong style="font-size:1rem; display:block;">0</strong>
+              <span style="font-size:0.74rem; color:var(--muted);">Freeze qoldi</span>
+            </div>
+            <div>
+              <strong style="font-size:1rem; display:block;" id="bestStreakNum">0</strong>
+              <span style="font-size:0.74rem; color:var(--muted);">Eng zo‘r natija</span>
+            </div>
+          </div>
+
+          <div class="challenge-strip">
+            <div>
+              <strong style="font-size:0.84rem; color:#4c1d95; display:block;">🎯 Oylik challenge</strong>
+              <span style="font-size:0.74rem; color:#6d28d9;">Mukofot +500 coin</span>
+            </div>
+            <span class="stat-pill" style="background:#ede9fe; border-color:#ddd6fe; color:#5b21b6;" id="challengeDaysPill">0/31</span>
           </div>
         </div>
 
-        <div class="card">
-          <div style="font-weight:800; font-size:0.95rem;">Mentor yordami (24/7)</div>
-          <p style="font-size:0.8rem; color:var(--muted); margin:4px 0 10px;">Savolingiz bormi? Mentorga yozing.</p>
-          <button type="button" class="btn btn-primary" style="width:100%;" onclick="go('mentor')">Mentorga yozish</button>
+        <div class="side-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="font-size:0.98rem; display:block;">Mentor yordami</strong>
+              <span style="font-size:0.86rem; font-weight:800; color:var(--accent);">24/7 onlayn</span>
+            </div>
+            <span style="font-size:1.5rem;">🤖</span>
+          </div>
+          <div class="soft-note-box">Dars bo‘yicha savolingiz bormi yoki bajarishda qiynalyapsizmi?</div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="openMentorDrawer()">Mentorga yozish</button>
         </div>
 
-        <div class="card">
-          <div style="font-weight:800; font-size:0.95rem; color:var(--accent);">Do‘stingizni taklif qiling</div>
-          <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 10px;">
-            Do‘stlarni qo‘shmaguncha coin berilmaydi. Do‘st qo‘shilganda ham coin berilmasa, adminga yozing.
-          </p>
-          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:8px;">
-            <span>Taklif qilingan: <strong id="hFriendCnt">0 ta</strong></span>
-            <span>Coin: <strong>0</strong></span>
+        <div class="side-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="font-size:0.98rem; display:block;">Do‘stingizni taklif qiling</strong>
+              <span style="font-size:0.88rem; font-weight:800; color:var(--accent);">+1000 coin</span>
+            </div>
+            <span style="font-size:1.5rem;">🚩</span>
           </div>
-          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="go('friends')">Do‘stlar bo‘limi &gt;</button>
-          <div style="font-size:0.78rem;">
+          <div class="soft-note-box">
+            Do‘stingiz Safari Academy’ga sizning taklifingiz bilan qo‘shilsa — sizga <strong>+1000 coin</strong> sovg‘a beriladi 🎁
+          </div>
+          <div class="invite-two">
+            <div class="invite-box">
+              <div style="font-size:0.74rem; color:var(--muted);">Taklif qilingan</div>
+              <strong style="font-size:1rem;" id="invCount">0 ta</strong>
+            </div>
+            <div class="invite-box">
+              <div style="font-size:0.74rem; color:var(--muted);">Ishlangan coin</div>
+              <strong style="font-size:1rem; color:var(--accent);" id="invCoins">0</strong>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="openInviteModal()">Do‘stimni taklif qilish &gt;</button>
+          <div style="font-size:0.78rem; color:var(--muted);">
             <div><strong>Tel:</strong> +998873495030</div>
             <div><strong>Telegram:</strong> @Safari_ai_academy</div>
           </div>
@@ -234,173 +848,177 @@
     </div>
   </section>
 
-  <!-- MENING KURSLARIM -->
   <section class="wrap" id="page-courses" style="display:none;">
     <div class="card" style="margin-bottom:14px;">
       <h2 style="font-size:1.25rem;">Mening kurslarim</h2>
-      <p style="color:var(--muted); font-size:0.84rem;">Kursni tanlang. Ichiga kirganda faqat o‘sha kurs darslari ko‘rinadi.</p>
+      <p style="color:var(--muted); font-size:0.84rem;">Kursni tanlang va amaliyotlarni bajaring.</p>
     </div>
-    <div class="grid-2">
-      <div class="course-card" onclick="openCourseOnly('tg')">
-        <img src="tg-bot.jpg" alt="Telegram bot" class="course-img" onerror="this.src='logo.jpg';" />
-        <div class="course-body">
-          <strong>Telegram bot</strong>
-          <div class="cp-line" id="cTgStat"></div>
-          <button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="event.stopPropagation(); openCourseOnly('tg')">Telegram botga kirish</button>
+    <div class="courses-strip">
+      <div class="mini-course-card" onclick="openCourseView('tg')">
+        <div class="mini-thumb"><img src="tg-bot.jpg" alt="Telegram Bot" onerror="this.src='logo.jpg';" /></div>
+        <div>
+          <strong>Telegram Bot</strong>
+          <div style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="allTgPct">0% • Jarayonda</div>
         </div>
       </div>
-      <div class="course-card" onclick="openCourseOnly('ai')">
-        <img src="ai.jpg" alt="Sun’iy intellekt" class="course-img" onerror="this.src='logo.jpg';" />
-        <div class="course-body">
-          <strong>Sun’iy intellekt</strong>
-          <div class="cp-line" id="cAiStat"></div>
-          <button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="event.stopPropagation(); openCourseOnly('ai')">Sun’iy intellektga kirish</button>
+      <div class="mini-course-card" onclick="openCourseView('ai')">
+        <div class="mini-thumb"><img src="ai.jpg" alt="Sun’iy Intellekt" onerror="this.src='logo.jpg';" /></div>
+        <div>
+          <strong>Sun’iy Intellekt</strong>
+          <div style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="allAiPct">0% • Jarayonda</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ALOHIDA KURS ICHI -->
-  <section class="wrap" id="page-course-detail" style="display:none;">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <button type="button" class="btn btn-outline" onclick="go('courses')">← Mening kurslarim</button>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveLesson(-1)">← Avvalgi</button>
-          <span class="stat-pill" id="lessonCounter">1 / 1</span>
-          <button type="button" class="btn btn-outline" style="padding:6px 10px;" onclick="moveLesson(1)">Keyingi →</button>
+      <div class="mini-course-card">
+        <div class="mini-thumb"><span style="font-size:1.3rem;">🚀</span></div>
+        <div>
+          <strong>Tez kunda</strong>
+          <div style="font-size:0.76rem; color:var(--muted); font-weight:700;">Yangi kurs • Tez kunda</div>
         </div>
       </div>
-      <h2 id="detailCourseName" style="font-size:1.25rem; margin-bottom:10px;"></h2>
-      <div id="detailLessonBox"></div>
     </div>
   </section>
 
-  <!-- DARSNI BAJARISH -->
-  <section class="wrap" id="page-lesson" style="display:none;">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <button type="button" class="btn btn-outline" onclick="openCourseOnly(activeCourse)">← Kursga qaytish</button>
-        <span class="stat-pill" id="timerBadge">⏱ 10:00</span>
+  <section class="wrap" id="page-course-view" style="display:none;">
+    <button type="button" class="btn btn-outline" onclick="go('home')">← Ortga</button>
+
+    <div class="course-inner-grid">
+      <div>
+        <div class="course-orange-banner">
+          <div>
+            <h2 id="cvTitle" style="font-size:1.2rem; font-weight:900;">Telegram Bot</h2>
+            <p id="cvCountLabel" style="font-size:0.84rem; opacity:0.95; margin-top:2px;">12 ta amaliyot</p>
+          </div>
+          <span style="font-size:1.6rem;">🗂️</span>
+        </div>
+
+        <div class="card">
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:800;">
+              <span>Kurs tugatilishi</span>
+              <span id="cvCoursePctText">0%</span>
+            </div>
+            <div class="prog-bar-line"><div class="prog-bar-fill" id="cvCourseBar" style="width:0%;"></div></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:800;">
+              <span>Modul tugatilishi</span>
+              <span id="cvModulePctText">0%</span>
+            </div>
+            <div class="prog-bar-line"><div class="prog-bar-fill" id="cvModuleBar" style="width:0%;"></div></div>
+          </div>
+
+          <div id="cvFinishedBanner" style="display:none; margin-top:14px; padding:10px 12px; border-radius:12px; background:#f0fdf4; border:1px solid #bbf7d0; color:var(--green); font-weight:800; font-size:0.84rem;">
+            Bo‘ldi, tamom — kursingiz bajarildi!
+          </div>
+        </div>
       </div>
-      <h2 id="lesTitle" style="font-size:1.25rem;"></h2>
-      <p id="lesDesc" style="color:var(--muted); font-size:0.88rem; margin:6px 0 12px;"></p>
-      <div id="lesVideo" style="margin-bottom:14px; font-size:0.86rem;"></div>
-      <div id="lesQuiz" style="margin-bottom:14px;"></div>
+
+      <div id="cvPracticesList"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="page-practice-do" style="display:none;">
+    <div class="card" style="max-width:760px; margin:0 auto;">
+      <button type="button" class="btn btn-outline" style="margin-bottom:12px;" onclick="openCourseView(curCKey)">← Kursga qaytish</button>
+      <h2 id="pdTitle" style="font-size:1.25rem;"></h2>
+      <p id="pdDesc" style="color:var(--muted); font-size:0.88rem; margin:6px 0 14px;"></p>
       <div class="field">
-        <label id="lesPracticeText">Amaliy mashg‘ulot</label>
-        <textarea id="lesPracticeAns" placeholder="Bajarilgan ishni kiriting..."></textarea>
+        <label>Amaliyot natijasi / havola / kod</label>
+        <textarea id="pdInput" placeholder="Bajarilgan amaliyot natijasini kiriting..."></textarea>
       </div>
-      <button type="button" class="btn btn-primary" onclick="finishLesson()">Darsni yakunlash (1-kun strik + coin/points)</button>
-      <div id="lesDoneInfo" style="margin-top:10px; font-weight:800; color:var(--green);"></div>
+      <button type="button" class="btn btn-primary" onclick="submitPractice()">Amaliyotni yakunlash (1-kun strik + coin)</button>
+      <div id="pdStatus" style="margin-top:10px; font-weight:800; color:var(--green);"></div>
     </div>
   </section>
 
-  <!-- MENTOR -->
-  <section class="wrap" id="page-mentor" style="display:none;">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <h2 style="font-size:1.2rem;">Mentor</h2>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-primary" id="mBtnTg" onclick="setMMode('tg')">Telegram bot</button>
-          <button type="button" class="btn btn-outline" id="mBtnAi" onclick="setMMode('ai')">Sun’iy intellekt</button>
-          <button type="button" class="btn btn-outline" onclick="resetMChat()">Tozalash</button>
-        </div>
-      </div>
-      <div class="chat-box" id="mChatBox"></div>
-      <form onsubmit="sendM(event)" style="display:flex; gap:8px;">
-        <input type="text" id="mInput" placeholder="Savolingizni yozing..." required style="flex:1; padding:10px 12px; border-radius:11px; border:1px solid var(--line);" />
-        <button type="submit" class="btn btn-primary">Yuborish</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- REYTING -->
   <section class="wrap" id="page-leaderboard" style="display:none;">
     <div class="card">
-      <h2 style="font-size:1.2rem; margin-bottom:12px;">Reyting</h2>
-      <div id="lbBox"></div>
+      <h2 style="font-size:1.25rem; margin-bottom:12px;">Reyting</h2>
+      <div id="lbRows"></div>
     </div>
   </section>
 
-  <!-- DO'STLAR -->
-  <section class="wrap" id="page-friends" style="display:none;">
-    <div class="card" style="max-width:600px; margin:0 auto;">
-      <h2 style="font-size:1.2rem;">Do‘stlar</h2>
-      <p style="color:var(--muted); font-size:0.84rem; margin:4px 0 12px;">
-        Do‘stlarni qo‘shmaguncha coin berilmaydi. Do‘st qo‘shilganda ham coin berilmasa, adminga yozing.
-      </p>
-      <form onsubmit="addFriend(event)" style="display:flex; gap:8px; margin-bottom:12px;">
-        <input type="text" id="fInput" placeholder="Do‘st ismini kiriting..." required style="flex:1; padding:9px 12px; border-radius:11px; border:1px solid var(--line);" />
-        <button type="submit" class="btn btn-primary">Qo‘shish</button>
-      </form>
-      <div id="fStatus" style="padding:10px 12px; border-radius:11px; background:#fffbeb; border:1px solid #fde68a; font-size:0.84rem; margin-bottom:10px;"></div>
-      <div id="fList"></div>
-      <div style="font-size:0.82rem; margin-top:10px;">
-        <div><strong>Tel:</strong> +998873495030</div>
-        <div><strong>Telegram:</strong> @Safari_ai_academy</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAVZU QO'SHISH -->
   <section class="wrap" id="page-add" style="display:none;">
     <div class="card" style="max-width:680px; margin:0 auto;">
-      <h2 style="font-size:1.2rem; margin-bottom:12px;">+ Mavzu qo‘shish</h2>
-      <form onsubmit="addTopic(event)">
-        <div class="grid-2">
-          <div class="field">
-            <label>Kurs</label>
-            <select id="tCourse">
-              <option value="tg">Telegram bot</option>
-              <option value="ai">Sun’iy intellekt</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Mavzu nomi</label>
-            <input type="text" id="tTitle" required />
-          </div>
+      <h2 style="font-size:1.25rem; margin-bottom:12px;">+ Yangi amaliyot qo‘shish</h2>
+      <form onsubmit="addPracticeItem(event)">
+        <div class="field">
+          <label>Kurs</label>
+          <select id="addCKey">
+            <option value="tg">Telegram Bot</option>
+            <option value="ai">Sun’iy Intellekt</option>
+          </select>
         </div>
         <div class="field">
-          <label>Video havolasi</label>
-          <input type="text" id="tVideo" placeholder="https://..." />
+          <label>Amaliyot nomi</label>
+          <input type="text" id="addPTitle" required />
         </div>
         <div class="field">
-          <label>Tushuntirish</label>
-          <input type="text" id="tDesc" required />
-        </div>
-        <div class="grid-2" style="grid-template-columns:repeat(3,1fr);">
-          <div class="field">
-            <label>Savol</label>
-            <input type="text" id="tQ" required />
-          </div>
-          <div class="field">
-            <label>Variantlar (vergul bilan)</label>
-            <input type="text" id="tOpts" required />
-          </div>
-          <div class="field">
-            <label>To‘g‘ri javob</label>
-            <input type="text" id="tAns" required />
-          </div>
-        </div>
-        <div class="field">
-          <label>Amaliy mashg‘ulot</label>
-          <textarea id="tPractice" required></textarea>
+          <label>Vazifa tavsifi</label>
+          <textarea id="addPDesc" required></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Saqlash</button>
-        <div id="tMsg" style="margin-top:8px; font-weight:700; color:var(--green);"></div>
+        <div id="addPMsg" style="margin-top:8px; font-weight:800; color:var(--green);"></div>
       </form>
     </div>
   </section>
 
-  <!-- ADMIN PANEL -->
   <section class="wrap" id="page-admin" style="display:none;">
     <div class="card" style="max-width:680px; margin:0 auto;">
-      <h2 style="font-size:1.2rem; margin-bottom:10px;">Admin panel</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;" id="admSummary"></p>
-      <button type="button" class="btn btn-outline" onclick="resetApp()">Boshlang‘ich holatga qaytarish</button>
+      <h2 style="font-size:1.25rem; margin-bottom:8px;">Admin panel</h2>
+      <p id="admInfo" style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;"></p>
+      <button type="button" class="btn btn-outline" onclick="resetDemo()">Boshlang‘ich holatga qaytarish</button>
     </div>
   </section>
+
+  <div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this) closeInviteModal()">
+    <div class="invite-modal-card">
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="closeInviteModal()">✕</button>
+      </div>
+      <div style="font-size:2.2rem;">🤖🤝🤖</div>
+      <h3 style="font-size:1.25rem; font-weight:900; margin-top:4px;">Do‘stimni taklif qilish</h3>
+      <div class="soft-note-box">Do‘stingizni ham Safari Academy’ga taklif qiling va birga bilim oling ✍️</div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--surface-soft); text-align:left;">
+        <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          <div style="font-size:0.72rem; color:var(--muted); font-weight:700;">Sizning havolangiz</div>
+          <strong id="modalRefLink" style="font-size:0.82rem;">safari-academy.uz?ref=user</strong>
+        </div>
+        <button type="button" class="btn btn-audio" style="padding:6px 12px; font-size:0.78rem;" onclick="copyRef()">Nusxalash</button>
+      </div>
+      <div id="refCopiedText" style="font-size:0.78rem; color:var(--green); font-weight:800; margin-top:4px;"></div>
+
+      <div style="font-size:0.72rem; font-weight:800; color:var(--muted); margin-top:12px;">HAVOLANI NIMA ORQALI YUBORASIZ?</div>
+      <div class="share-4">
+        <button type="button" class="share-tile" onclick="shareVia('tg')">✈️ Telegram</button>
+        <button type="button" class="share-tile" onclick="shareVia('wa')">💬 WhatsApp</button>
+        <button type="button" class="share-tile" onclick="shareVia('mail')">✉️ Pochta</button>
+        <button type="button" class="share-tile" onclick="copyRef()">📋 Nusxa</button>
+      </div>
+
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+        ⓘ Do‘stingiz akademiya o‘quvchisiga aylanganda coin hisobingizga tushadi.
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="addFriendInvite()">↗ Ulashish</button>
+    </div>
+  </div>
+
+  <div class="mentor-float-drawer" id="mentorDrawer">
+    <div style="background:linear-gradient(135deg,#ff5b14,#f97316); color:#fff; padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong style="font-size:0.92rem; display:block;">Mentor yordami</strong>
+        <span style="font-size:0.74rem; opacity:0.9;">24/7 onlayn • Aminov Bahrombek</span>
+      </div>
+      <button type="button" class="btn" style="background:rgba(255,255,255,0.2); color:#fff; padding:4px 9px;" onclick="closeMentorDrawer()">✕</button>
+    </div>
+    <div class="chat-area" id="drawerChatArea"></div>
+    <form onsubmit="sendDrawerMsg(event)" style="display:flex; gap:6px; padding:10px; border-top:1px solid var(--line);">
+      <input type="text" id="drawerMsgInput" placeholder="Savolingizni yozing..." required style="flex:1; padding:8px 11px; border-radius:10px; border:1px solid var(--line); font-size:0.85rem;" />
+      <button type="submit" class="btn btn-primary" style="padding:8px 12px;">&gt;</button>
+    </form>
+  </div>
 
   <div class="float-scroll">
     <button type="button" class="float-btn" title="Yuqoriga" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -408,59 +1026,62 @@
   </div>
 
   <script>
-    const STORE_KEY = "safari_academy_v4";
-    const INIT_DATA = {
+    const DB_KEY = "safari_academy_junior_style_v1";
+    const DEFAULT_STATE = {
       loggedIn: false,
       user: { name: "Aminov Bahrombek", phone: "+998873495030" },
       coins: 0,
       points: 0,
       streak: 0,
-      days: [],
-      friends: [],
-      stats: { tg: { coins: 0, points: 0 }, ai: { coins: 0, points: 0 } },
+      bestStreak: 0,
+      activeDays: [],
+      invitedCount: 0,
+      invitedCoins: 0,
       courses: {
         tg: {
-          title: "Telegram bot",
-          lessons: [{
-            title: "Telegram bot, @BotFather va skriptlar",
-            desc: "@BotFather orqali bot yaratish, token olish va buyruq skriptlari.",
-            video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-            q: "Yangi Telegram bot yaratish uchun qaysi bot ishlatiladi?",
-            opts: ["@BotFather", "@BotInfo", "@TeleBot"],
-            ans: "@BotFather",
-            practice: "@BotFather orqali bot oching va /start skriptini tayyorlang.",
-            coin: 25, points: 50, done: false
-          }]
+          title: "Telegram Bot",
+          practices: [
+            { title: "Telegram bot. Kirish darsi", desc: "@BotFather orqali bot ochish va token olish.", coin: 25, points: 50, done: false },
+            { title: "Telegram botlar", desc: "Buyruqlar va foydalanuvchi tugmalarini sozlash.", coin: 25, points: 50, done: false },
+            { title: "Telegram botda konstruktor 1", desc: "Bot konstruktorida ilk muloqot oqimini tuzish.", coin: 25, points: 50, done: false },
+            { title: "Telegram botda konstruktor 2", desc: "Shartli javoblar va menyularni bog‘lash.", coin: 25, points: 50, done: false },
+            { title: "Telegram botda konstruktor 3", desc: "Yakuniy bot loyihasini sinovdan o‘tkazish.", coin: 25, points: 50, done: false }
+          ]
         },
         ai: {
-          title: "Sun’iy intellekt",
-          lessons: [{
-            title: "Sun’iy intellekt, promptlar va amaliyot",
-            desc: "AI vositalari bilan ishlash va aniq prompt yozish.",
-            video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-            q: "Sun’iy intellektdan aniq javob olish uchun nima kerak?",
-            opts: ["Aniq prompt", "Bitta belgi", "Hech narsa"],
-            ans: "Aniq prompt",
-            practice: "AI uchun aniq prompt yozing va natijani kiriting.",
-            coin: 25, points: 50, done: false
-          }]
+          title: "Sun’iy Intellekt",
+          practices: [
+            { title: "Sun’iy intellekt. Kirish darsi", desc: "AI asoslari va kundalik vazifalarda qo‘llash.", coin: 25, points: 50, done: false },
+            { title: "Prompt muhandisligi", desc: "Aniq va strukturali so‘rovlar yozish amaliyoti.", coin: 25, points: 50, done: false },
+            { title: "Matn va g‘oyalar bilan ishlash", desc: "AI yordamida matn tahlili va reja tuzish.", coin: 25, points: 50, done: false }
+          ]
         }
       }
     };
 
-    let app = (() => {
+    let state = (() => {
       try {
-        const s = localStorage.getItem(STORE_KEY);
-        return s ? { ...structuredClone(INIT_DATA), ...JSON.parse(s) } : structuredClone(INIT_DATA);
-      } catch { return structuredClone(INIT_DATA); }
+        const raw = localStorage.getItem(DB_KEY);
+        return raw ? { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) } : structuredClone(DEFAULT_STATE);
+      } catch { return structuredClone(DEFAULT_STATE); }
     })();
 
-    function saveApp() { try { localStorage.setItem(STORE_KEY, JSON.stringify(app)); } catch {} }
-    function resetApp() { app = structuredClone(INIT_DATA); app.loggedIn = true; saveApp(); render(); go("home"); }
-    function playSound(src) { try { new Audio(src).play().catch(() => {}); } catch {} }
+    function save() { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {} }
+    function resetDemo() { state = structuredClone(DEFAULT_STATE); state.loggedIn = true; save(); render(); go("home"); }
+    function playMp3(file) { try { new Audio(file).play().catch(() => {}); } catch {} }
     function togglePass() { const i = document.getElementById("inPass"); i.type = i.type === "password" ? "text" : "password"; }
-    function setLang(l) {
-      ["uz", "ru", "en"].forEach(x => document.getElementById("lang-" + x).className = x === l ? "btn btn-primary" : "btn btn-outline");
+
+    function setLang(lang) {
+      ["uz", "ru", "en"].forEach(x => document.getElementById("l-" + x).classList.toggle("active", x === lang));
+      const map = {
+        uz: ["Telefon raqami", "Parol", "→ Kirish"],
+        ru: ["Номер телефона", "Пароль", "→ Войти"],
+        en: ["Phone number", "Password", "→ Sign in"]
+      };
+      const [ph, pa, en] = map[lang] || map.uz;
+      document.getElementById("lblPhone").textContent = ph;
+      document.getElementById("lblPass").textContent = pa;
+      document.getElementById("btnEnter").textContent = en;
     }
 
     function doLogin(e) {
@@ -470,213 +1091,227 @@
         return;
       }
       document.getElementById("loginErr").textContent = "";
-      app.user.phone = document.getElementById("inPhone").value.trim() || "+998873495030";
-      app.loggedIn = true;
+      state.user.phone = document.getElementById("inPhone").value.trim() || "+998873495030";
+      state.loggedIn = true;
       document.getElementById("inPass").value = "";
-      saveApp();
-      render();
-      go("home");
+      save(); render(); go("home");
     }
 
-    function logout() { app.loggedIn = false; saveApp(); render(); }
+    function logout() { state.loggedIn = false; closeMentorDrawer(); closeInviteModal(); save(); render(); }
 
-    const PAGES = ["home", "courses", "course-detail", "lesson", "mentor", "leaderboard", "friends", "add", "admin"];
-    let mMode = "tg", mMsgs = [];
-
+    const ALL_PAGES = ["home", "courses", "course-view", "practice-do", "leaderboard", "add", "admin"];
     function go(page) {
-      if (!app.loggedIn) { render(); return; }
-      PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = p === page ? "block" : "none"; });
+      if (!state.loggedIn) { render(); return; }
+      ALL_PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = p === page ? "block" : "none"; });
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("n-" + page)?.classList.add("active");
-      if (page === "mentor") { mMsgs = []; drawM(); }
       render();
     }
 
-    let activeCourse = "tg", activeIdx = 0, pickedOpt = null, secLeft = 600, tId = null;
+    let curCKey = "tg", curPIdx = 0;
 
-    function openCourseOnly(cKey) {
-      activeCourse = cKey === "ai" ? "ai" : "tg";
-      activeIdx = 0;
-      PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = p === "course-detail" ? "block" : "none"; });
-      drawCourseDetail();
+    function coursePct(cKey) {
+      const list = state.courses[cKey].practices;
+      if (!list.length) return 0;
+      const done = list.filter(x => x.done).length;
+      return Math.round((done / list.length) * 100);
     }
 
-    function moveLesson(d) {
-      const list = app.courses[activeCourse].lessons;
-      activeIdx = (activeIdx + d + list.length) % list.length;
-      drawCourseDetail();
+    function openCourseView(cKey) {
+      curCKey = cKey === "ai" ? "ai" : "tg";
+      ALL_PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = p === "course-view" ? "block" : "none"; });
+      drawCourseView();
     }
 
-    function drawCourseDetail() {
-      const c = app.courses[activeCourse];
-      const list = c.lessons;
-      const les = list[activeIdx] || list[0];
-      document.getElementById("detailCourseName").textContent = c.title;
-      document.getElementById("lessonCounter").textContent = `${activeIdx + 1} / ${list.length}`;
-      document.getElementById("detailLessonBox").innerHTML = `
-        <div style="padding:14px; border-radius:14px; border:1px solid var(--line); background:var(--surface-soft);">
-          <strong>${esc(les.title)}</strong>
-          <p style="color:var(--muted); font-size:0.86rem; margin:4px 0 8px;">${esc(les.desc)}</p>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--accent); margin-bottom:10px;">
-            🪙 +${les.coin} coin • ⚡ +${les.points} points • ${les.done ? "Bajarilgan" : "Bajarilmagan"}
+    function drawCourseView() {
+      const c = state.courses[curCKey];
+      const pct = coursePct(curCKey);
+      document.getElementById("cvTitle").textContent = c.title;
+      document.getElementById("cvCountLabel").textContent = `${c.practices.length} ta amaliyot`;
+      document.getElementById("cvCoursePctText").textContent = `${pct}%`;
+      document.getElementById("cvCourseBar").style.width = `${pct}%`;
+      document.getElementById("cvModulePctText").textContent = `${pct}%`;
+      document.getElementById("cvModuleBar").style.width = `${pct}%`;
+      document.getElementById("cvFinishedBanner").style.display = pct === 100 ? "block" : "none";
+
+      document.getElementById("cvPracticesList").innerHTML = c.practices.map((p, idx) => `
+        <div class="practice-item-row" onclick="openPracticeDo(${idx})">
+          <div>
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">${idx + 1} Amaliyot • 🪙 +${p.coin} coin</div>
+            <strong style="font-size:0.95rem;">${esc(p.title)}</strong>
           </div>
-          <button type="button" class="btn btn-primary" onclick="startLesson(${activeIdx})">Darsni boshlash</button>
+          <span class="stat-pill" style="background:${p.done ? "#f0fdf4" : "#fff4ed"}; border-color:${p.done ? "#bbf7d0" : "#fed7aa"}; color:${p.done ? "#16a34a" : "#ff5b14"};">
+            ${p.done ? "✓ Bajarildi" : "Bajarish →"}
+          </span>
         </div>
-      `;
+      `).join("");
     }
 
-    function startLesson(idx) {
-      activeIdx = idx; pickedOpt = null; secLeft = 600;
-      clearInterval(tId);
-      tId = setInterval(() => { if (secLeft > 0) { secLeft--; paintClock(); } }, 1000);
-      paintClock();
-      PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = p === "lesson" ? "block" : "none"; });
-      const les = app.courses[activeCourse].lessons[idx];
-      document.getElementById("lesTitle").textContent = les.title;
-      document.getElementById("lesDesc").textContent = les.desc;
-      document.getElementById("lesVideo").innerHTML = `<strong>Video:</strong> <a href="${esc(les.video)}" target="_blank">${esc(les.video)}</a>`;
-      document.getElementById("lesPracticeText").textContent = les.practice;
-      document.getElementById("lesPracticeAns").value = "";
-      document.getElementById("lesDoneInfo").textContent = "";
-      drawQuiz(les);
+    function openPracticeDo(idx) {
+      curPIdx = idx;
+      const p = state.courses[curCKey].practices[idx];
+      ALL_PAGES.forEach(page => { const el = document.getElementById("page-" + page); if (el) el.style.display = page === "practice-do" ? "block" : "none"; });
+      document.getElementById("pdTitle").textContent = p.title;
+      document.getElementById("pdDesc").textContent = p.desc;
+      document.getElementById("pdInput").value = "";
+      document.getElementById("pdStatus").textContent = "";
     }
 
-    function paintClock() {
-      const m = String(Math.floor(secLeft / 60)).padStart(2, "0");
-      const s = String(secLeft % 60).padStart(2, "0");
-      document.getElementById("timerBadge").textContent = `⏱ ${m}:${s}`;
-    }
-
-    function drawQuiz(les) {
-      document.getElementById("lesQuiz").innerHTML = `
-        <div style="font-weight:700; margin-bottom:6px;">${esc(les.q)}</div>
-        ${les.opts.map(o => `<button type="button" class="btn ${pickedOpt === o ? "btn-primary" : "btn-outline"}" style="margin:0 6px 6px 0;" onclick="chooseOpt('${esc(o).replace(/'/g, "\\'")}')">${esc(o)}</button>`).join("")}
-      `;
-    }
-
-    function chooseOpt(v) { pickedOpt = v; drawQuiz(app.courses[activeCourse].lessons[activeIdx]); }
-
-    function finishLesson() {
-      if (document.getElementById("lesPracticeAns").value.trim().length < 2) {
-        document.getElementById("lesDoneInfo").style.color = "var(--red)";
-        document.getElementById("lesDoneInfo").textContent = "Avval bajarilgan ishni kiriting.";
+    function submitPractice() {
+      if (document.getElementById("pdInput").value.trim().length < 2) {
+        document.getElementById("pdStatus").style.color = "var(--red)";
+        document.getElementById("pdStatus").textContent = "Avval amaliyot natijasini kiriting.";
         return;
       }
-      const les = app.courses[activeCourse].lessons[activeIdx];
-      if (!les.done) {
-        les.done = true;
-        app.coins += les.coin;
-        app.points += les.points;
-        app.stats[activeCourse].coins += les.coin;
-        app.stats[activeCourse].points += les.points;
+      const p = state.courses[curCKey].practices[curPIdx];
+      if (!p.done) {
+        p.done = true;
+        state.coins += p.coin;
+        state.points += p.points;
       }
-      if (app.streak < 1) app.streak = 1;
+      if (state.streak < 1) state.streak = 1;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
       const today = new Date().getDate();
-      if (!app.days.includes(today)) app.days.push(today);
-      saveApp(); render();
-      document.getElementById("lesDoneInfo").style.color = "var(--green)";
-      document.getElementById("lesDoneInfo").textContent = "Dars bajarildi! 1-kun strik yondi.";
+      if (!state.activeDays.includes(today)) state.activeDays.push(today);
+      save(); render(); drawCourseView();
+      document.getElementById("pdStatus").style.color = "var(--green)";
+      document.getElementById("pdStatus").textContent = "Amaliyot bajarildi! 1-kun strik yondi.";
     }
 
-    function toggleCalendar() {
-      const w = document.getElementById("calWrap");
-      w.style.display = w.style.display === "none" ? "block" : "none";
-      document.getElementById("calDays").innerHTML = Array.from({ length: 31 }, (_, i) => i + 1)
-        .map(d => `<div class="cal-day ${app.days.includes(d) ? "active" : ""}">${d}</div>`).join("");
-    }
-
-    function setMMode(m) {
-      mMode = m; mMsgs = [];
-      document.getElementById("mBtnTg").className = m === "tg" ? "btn btn-primary" : "btn btn-outline";
-      document.getElementById("mBtnAi").className = m === "ai" ? "btn btn-primary" : "btn btn-outline";
-      drawM();
-    }
-    function resetMChat() { mMsgs = []; drawM(); }
-    function sendM(e) {
+    function addPracticeItem(e) {
       e.preventDefault();
-      const inp = document.getElementById("mInput");
-      const q = inp.value.trim(); if (!q) return; inp.value = "";
-      const ql = q.toLowerCase();
-      let ans = mMode === "tg"
-        ? "@BotFather orqali /newbot bilan bot ochib, token olasiz va skript orqali buyruqlarni ulaysiz."
-        : "Sun’iy intellektdan aniq javob olish uchun promptni aniq va batafsil yozing.";
-      if (/^(salom|assalom|hi|hello)$/i.test(ql)) ans = "Assalomu alaykum! Qanday savolingiz bor?";
-      else if (mMode === "tg" && (ql.includes("ai") || ql.includes("sun'iy") || ql.includes("suniy"))) {
-        ans = "Men sun'iy intellekt emasman, bu savolni Sun'iy intellekt bo'limidan so'rashingiz mumkin.";
-      }
-      mMsgs.push({ u: q, b: ans }); drawM();
-    }
-    function drawM() {
-      const box = document.getElementById("mChatBox");
-      if (!mMsgs.length) {
-        box.innerHTML = `<div class="msg-b">${mMode === "tg" ? "Telegram bot bo‘limi." : "Sun’iy intellekt bo‘limi."} Savol bering.</div>`;
-        return;
-      }
-      box.innerHTML = mMsgs.map(x => `<div class="msg-u">${esc(x.u)}</div><div class="msg-b">${esc(x.b)}</div>`).join("");
-    }
-
-    function addFriend(e) {
-      e.preventDefault();
-      const inp = document.getElementById("fInput");
-      const name = inp.value.trim(); if (!name) return;
-      app.friends.push({ name, date: new Date().toLocaleDateString() });
-      inp.value = ""; saveApp(); render();
-    }
-
-    function addTopic(e) {
-      e.preventDefault();
-      const c = document.getElementById("tCourse").value;
-      const opts = document.getElementById("tOpts").value.split(",").map(s => s.trim()).filter(Boolean);
-      const ans = document.getElementById("tAns").value.trim();
-      if (!opts.includes(ans) && ans) opts.unshift(ans);
-      app.courses[c].lessons.push({
-        title: document.getElementById("tTitle").value.trim(),
-        desc: document.getElementById("tDesc").value.trim(),
-        video: document.getElementById("tVideo").value.trim() || "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        q: document.getElementById("tQ").value.trim(),
-        opts: opts.length >= 2 ? opts : ["Ha", "Yo‘q"],
-        ans: ans || opts[0],
-        practice: document.getElementById("tPractice").value.trim(),
+      const cKey = document.getElementById("addCKey").value;
+      state.courses[cKey].practices.push({
+        title: document.getElementById("addPTitle").value.trim(),
+        desc: document.getElementById("addPDesc").value.trim(),
         coin: 25, points: 50, done: false
       });
-      saveApp(); document.getElementById("tMsg").textContent = "Saqlandi!"; e.target.reset(); render();
+      save();
+      document.getElementById("addPMsg").textContent = "Amaliyot qo‘shildi!";
+      e.target.reset();
+      render();
+    }
+
+    function openInviteModal() {
+      document.getElementById("modalRefLink").textContent = `safari-academy.uz?ref=${encodeURIComponent(state.user.name)}`;
+      document.getElementById("refCopiedText").textContent = "";
+      document.getElementById("inviteModal").style.display = "flex";
+    }
+    function closeInviteModal() { document.getElementById("inviteModal").style.display = "none"; }
+    function copyRef() {
+      navigator.clipboard?.writeText(document.getElementById("modalRefLink").textContent).catch(() => {});
+      document.getElementById("refCopiedText").textContent = "Havola nusxalandi!";
+    }
+    function shareVia(ch) {
+      const txt = encodeURIComponent("Safari Academy'ga qo‘shiling: " + document.getElementById("modalRefLink").textContent);
+      const urls = {
+        tg: "https://t.me/share/url?url=" + txt,
+        wa: "https://wa.me/?text=" + txt,
+        mail: "mailto:?subject=Safari%20Academy&body=" + txt
+      };
+      if (urls[ch]) window.open(urls[ch], "_blank", "noopener");
+      else copyRef();
+    }
+    function addFriendInvite() {
+      state.invitedCount += 1;
+      state.invitedCoins += 1000;
+      state.coins += 1000;
+      save(); render();
+      document.getElementById("refCopiedText").textContent = "Taklif yuborildi (+1000 coin hisoblandi)!";
+    }
+
+    let drawerHistory = [{ b: "Salom! Sizda dars yoki amaliyot bo‘yicha qanday savol bor?" }];
+    function openMentorDrawer() {
+      document.getElementById("mentorDrawer").style.display = "block";
+      drawDrawerChat();
+    }
+    function closeMentorDrawer() { document.getElementById("mentorDrawer").style.display = "none"; }
+    function sendDrawerMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById("drawerMsgInput");
+      const q = inp.value.trim(); if (!q) return; inp.value = "";
+      drawerHistory.push({ u: q });
+      const ql = q.toLowerCase();
+      let reply = "Tushunarli! Amaliyotni bosqichma-bosqich bajaring, savol bo‘lsa yana yozing.";
+      if (ql.includes("bot") || ql.includes("botfather")) reply = "@BotFather orqali /newbot buyrug‘i bilan yangi bot yarating va olingan tokenni loyihaga ulang.";
+      else if (ql.includes("ai") || ql.includes("prompt") || ql.includes("sun'iy") || ql.includes("suniy")) reply = "Prompt yozishda maqsad, kontekst va kutilgan natijani aniq ko‘rsating.";
+      drawerHistory.push({ b: reply });
+      drawDrawerChat();
+    }
+    function drawDrawerChat() {
+      document.getElementById("drawerChatArea").innerHTML = drawerHistory
+        .map(m => m.u ? `<div class="m-user">${esc(m.u)}</div>` : `<div class="m-bot">${esc(m.b)}</div>`).join("");
+    }
+
+    function drawRingDays() {
+      const box = document.getElementById("ringDiagram");
+      box.querySelectorAll(".ring-day").forEach(n => n.remove());
+      const days = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];
+      const cx = 113, cy = 113, r = 86;
+      days.forEach((d, i) => {
+        const angle = (-90 + i * (360 / 7)) * (Math.PI / 180);
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        const isLit = state.streak > 0 && i === 0;
+        const el = document.createElement("div");
+        el.className = "ring-day" + (isLit ? " active" : "");
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.innerHTML = `<span>${isLit ? "🔥" : "⚪"}</span><span>${d}</span>`;
+        box.appendChild(el);
+      });
     }
 
     function render() {
-      const isIn = !!app.loggedIn;
-      document.getElementById("page-login").style.display = isIn ? "none" : "block";
-      document.getElementById("topBar").style.display = isIn ? "block" : "none";
-      if (!isIn) { PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = "none"; }); return; }
+      const logged = !!state.loggedIn;
+      document.getElementById("page-login").style.display = logged ? "none" : "block";
+      document.getElementById("topBar").style.display = logged ? "block" : "none";
+      if (!logged) { ALL_PAGES.forEach(p => { const el = document.getElementById("page-" + p); if (el) el.style.display = "none"; }); return; }
 
-      document.getElementById("topCoins").textContent = `🪙 ${app.coins}`;
-      document.getElementById("topPoints").textContent = `⚡ ${app.points}`;
-      document.getElementById("topUser").textContent = app.user.name;
-      document.getElementById("topStreak").textContent = `🔥 ${app.streak} kun`;
-      document.getElementById("homeGreeting").textContent = `Salom, ${app.user.name}`;
-      document.getElementById("hStreakVal").textContent = `🔥 ${app.streak} kun`;
+      document.getElementById("topCoins").textContent = `🪙 ${state.coins}`;
+      document.getElementById("topPoints").textContent = `⚡ ${state.points}`;
+      document.getElementById("topUser").textContent = state.user.name;
+      document.getElementById("topStreakNum").textContent = state.streak;
 
-      document.getElementById("hTgStat").textContent = `Coin: ${app.stats.tg.coins} • Points: ${app.stats.tg.points}`;
-      document.getElementById("hAiStat").textContent = `Coin: ${app.stats.ai.coins} • Points: ${app.stats.ai.points}`;
-      document.getElementById("cTgStat").textContent = `Coin: ${app.stats.tg.coins} • Points: ${app.stats.tg.points}`;
-      document.getElementById("cAiStat").textContent = `Coin: ${app.stats.ai.coins} • Points: ${app.stats.ai.points}`;
+      document.getElementById("homeSalom").textContent = `Salom, ${state.user.name}`;
+      const tgPct = coursePct("tg"), aiPct = coursePct("ai");
+      document.getElementById("stripTgInfo").textContent = `${tgPct}% • ${tgPct === 100 ? "Yakunlangan" : "Jarayonda"}`;
+      document.getElementById("stripAiInfo").textContent = `${aiPct}% • ${aiPct === 100 ? "Yakunlangan" : "Jarayonda"}`;
+      document.getElementById("allTgPct").textContent = `${tgPct}% • ${tgPct === 100 ? "Yakunlangan" : "Jarayonda"}`;
+      document.getElementById("allAiPct").textContent = `${aiPct}% • ${aiPct === 100 ? "Yakunlangan" : "Jarayonda"}`;
 
-      const fc = app.friends.length;
-      document.getElementById("hFriendCnt").textContent = `${fc} ta`;
-      document.getElementById("fStatus").innerHTML = fc === 0
-        ? "Do‘stlarni qo‘shmaguncha coin berilmaydi — <strong>0 coin</strong>."
-        : `<strong>${fc} ta do‘st</strong> qo‘shildi. Coin berilmasa, adminga yozing: <strong>+998873495030</strong> / <strong>@Safari_ai_academy</strong>.`;
-      document.getElementById("fList").innerHTML = app.friends.map((f, i) => `<div class="lb-row"><span>${i + 1}. ${esc(f.name)}</span><strong>0 coin</strong></div>`).join("");
+      document.getElementById("ringStreakNum").textContent = state.streak;
+      document.getElementById("bestStreakNum").textContent = state.bestStreak;
+      document.getElementById("challengeDaysPill").textContent = `${state.activeDays.length}/31`;
+      drawRingDays();
 
-      document.getElementById("admSummary").textContent = `${app.user.name} • Coin: ${app.coins} • Points: ${app.points} • Strik: ${app.streak} kun`;
+      document.getElementById("invCount").textContent = `${state.invitedCount} ta`;
+      document.getElementById("invCoins").textContent = `${state.invitedCoins}`;
 
-      const ranks = [
-        { name: "Mavlonboyev Shunkorbek", pts: 1240 },
-        { name: "Jumayev Baxtbek", pts: 980 },
-        { name: app.user.name, pts: app.points },
-        { name: "Islombek Norqorayev", pts: 750 }
+      document.getElementById("admInfo").textContent = `${state.user.name} (${state.user.phone}) • 🪙 ${state.coins} • ⚡ ${state.points} • 🔥 ${state.streak} kun`;
+
+      const table = [
+        { name: state.user.name, pts: state.points },
+        { name: "Safarov Javohir", pts: 820 },
+        { name: "Karimova Madina", pts: 640 }
       ].sort((a, b) => b.pts - a.pts);
-      document.getElementById("lbBox").innerHTML = ranks.map((r, i) => `<div class="lb-row"><span>#${i + 1} ${esc(r.name)}</span><strong>${r.pts} Points</strong></div>`).join("");
+      document.getElementById("lbRows").innerHTML = table
+        .map((r, i) => `<div class="lb-row"><span>#${i + 1} ${esc(r.name)}</span><strong>⚡ ${r.pts}</strong></div>`).join("");
     }
+
+    (function initSnow() {
+      const layer = document.getElementById("snowLayer");
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement("div");
+        s.className = "snowflake";
+        s.textContent = "❄";
+        s.style.left = (i * 6.2 + 2) + "%";
+        s.style.fontSize = (12 + (i % 4) * 4) + "px";
+        s.style.animationDuration = (9 + (i % 5) * 2) + "s";
+        s.style.animationDelay = (i % 6) + "s";
+        layer.appendChild(s);
+      }
+    })();
 
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     render();
