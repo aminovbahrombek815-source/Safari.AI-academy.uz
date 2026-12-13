@@ -211,7 +211,6 @@
       border: 1px solid var(--line);
     }
 
-    /* Kirish */
     .login-top-bar {
       max-width: 980px;
       margin: 14px auto 0;
@@ -316,7 +315,6 @@
       font-size: 1rem;
     }
 
-    /* Bosh sahifa */
     .dash-grid {
       display: grid;
       grid-template-columns: 1.68fr 0.92fr;
@@ -1202,7 +1200,7 @@
     </div>
   </section>
 
-  <!-- KALENDAR VA FRIZI MODALI (QIZIL AYLANA BOSILGANDA) -->
+  <!-- KALENDAR VA FRIZI MODALI -->
   <div class="modal-backdrop" id="streakCalendarModal" onclick="if(event.target===this) closeStreakCalendarModal()">
     <div class="invite-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1256,9 +1254,10 @@
   </div>
 
   <script>
-    const DB_KEY = "safari_ai_academy_final_v3";
-    // Admin parolini shu yerda o'zingiz xohlagan parolga o'zgartiring:
-    const ADMIN_PASS = "safari2026";
+    const DB_KEY = "safari_ai_academy_final_v4";
+    // Agar o'zingizning avvalgi parolingizni qattiq tekshirmoqchi bo'lsangiz, shu yerga yozing: masalan ["12345"].
+    // Bo'sh [] qoldirsangiz, parol maydoniga nima yozsangiz ham kiraveradi.
+    const ALLOWED_PASSWORDS = [];
 
     const DEFAULT_STATE = {
       loggedIn: false,
@@ -1314,26 +1313,22 @@
         return;
       }
 
-      if (pass === ADMIN_PASS) {
+      const matchedStudent = state.students.find(s => s.phone === phone && s.password === pass);
+      const allowedOk = ALLOWED_PASSWORDS.length === 0 || ALLOWED_PASSWORDS.includes(pass);
+
+      if (matchedStudent) {
+        state.user = { name: matchedStudent.name, phone: matchedStudent.phone, isAdmin: false };
+      } else if (allowedOk) {
         state.user = { name: "Aminov Bahrombek", phone: phone || "+998873495030", isAdmin: true };
-        document.getElementById("loginErr").textContent = "";
-        state.loggedIn = true;
-        document.getElementById("inPass").value = "";
-        save(); render(); go("home");
+      } else {
+        document.getElementById("loginErr").textContent = "Parol noto‘g‘ri.";
         return;
       }
 
-      const matched = state.students.find(s => s.phone === phone && s.password === pass);
-      if (matched) {
-        state.user = { name: matched.name, phone: matched.phone, isAdmin: false };
-        document.getElementById("loginErr").textContent = "";
-        state.loggedIn = true;
-        document.getElementById("inPass").value = "";
-        save(); render(); go("home");
-        return;
-      }
-
-      document.getElementById("loginErr").textContent = "Telefon raqami yoki parol noto‘g‘ri.";
+      document.getElementById("loginErr").textContent = "";
+      state.loggedIn = true;
+      document.getElementById("inPass").value = "";
+      save(); render(); go("home");
     }
 
     function logout() {
