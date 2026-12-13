@@ -358,7 +358,7 @@
       flex-wrap: wrap;
     }
 
-    .due-two-grid {
+    .due-two-grid, .my-courses-two {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -394,12 +394,6 @@
 
     .mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .my-courses-two {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
     .soon-showcase {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -412,8 +406,6 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
     }
 
     .soon-badge {
@@ -538,7 +530,6 @@
       text-align: center;
     }
 
-    /* Kurs ichki ko'rinishi */
     .course-inner-grid {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -589,7 +580,6 @@
 
     .practice-item-row:hover { border-color: var(--accent); }
 
-    /* Modal va Mentor chat */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -604,7 +594,7 @@
 
     .invite-modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       background: #ffffff;
       border-radius: 24px;
       padding: 22px;
@@ -627,6 +617,35 @@
       font-weight: 800;
       font-size: 0.78rem;
       cursor: pointer;
+    }
+
+    .cal-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .cal-day-box {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .cal-day-box.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: var(--green);
+    }
+
+    .cal-day-box.freeze {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: var(--blue-btn);
     }
 
     .chat-box {
@@ -731,7 +750,7 @@
         <span class="stat-pill" id="topPoints">⚡ 0</span>
         <span class="stat-pill" id="topFreeze">🧊 0</span>
         <span class="stat-pill" id="topUser"></span>
-        <button type="button" class="streak-circle-btn" onclick="go('home')">
+        <button type="button" class="streak-circle-btn" onclick="openStreakCalendarModal()">
           <span>🔥</span>
           <span id="topStreakNum">0</span>
         </button>
@@ -813,7 +832,7 @@
             <p style="color:var(--muted); font-size:0.86rem; margin-top:4px;" id="homeDueSummary">
               Bugun bajarishingiz kerak: Telegram Bot va Sun’iy Intellekt darslari
             </p>
-            <div class="coin-chip" id="homeDueBadge">📌 Bugun bajarishingiz kerak</div>
+            <div class="coin-chip">📌 Bugun bajarishingiz kerak</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" onclick="openCourseView('tg')">Darsni boshlash</button>
@@ -822,7 +841,7 @@
         </div>
 
         <div class="reminder-banner" id="dailyReminderBar">
-          <span id="reminderText">⏰ Kunlik eslatma: Bugun Telegram Bot va Sun’iy Intellekt darslarini bajaring. Bajarmasangiz frizi beriladi.</span>
+          <span id="reminderText">⏰ Kunlik eslatma: Bugungi Telegram Bot va Sun’iy Intellekt darslarini bajaring. Bajarmasangiz frizi beriladi.</span>
           <span class="stat-pill" style="background:#ffffff; border-color:#fcd34d; color:#92400e;" id="freezeStatusPill">🧊 Frizi: 0</span>
         </div>
 
@@ -902,11 +921,18 @@
             </div>
           </div>
         </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem; font-weight:900; margin-bottom:6px;">Safari AI Academy haqida</h3>
+          <p style="font-size:0.84rem; color:var(--muted);">
+            Darslarni muntazam bajaring, coin to‘plang va Mentor bo‘limi orqali savollaringizga javob oling. Bog‘lanish: +998873495030 • @Safari_ai_academy.
+          </p>
+        </div>
       </div>
 
       <div class="right-stack">
         <div class="streak-widget">
-          <div class="ring-diagram" id="ringDiagram">
+          <div class="ring-diagram" id="ringDiagram" onclick="openStreakCalendarModal()" style="cursor:pointer;">
             <div class="ring-center">
               <span style="font-size:1.35rem;">🔥</span>
               <strong style="font-size:1.45rem; font-weight:900;" id="ringStreakNum">0</strong>
@@ -979,26 +1005,19 @@
     </div>
   </section>
 
-  <!-- 3. MENTOR BO'LIMI (ALOHIDA BO'LIM, RASM YUBORISH VA TUSHUNTIRISH BILAN) -->
+  <!-- 3. MENTOR BO'LIMI -->
   <section class="wrap" id="page-mentor" style="display:none;">
     <div class="card" style="max-width:860px; margin:0 auto;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-        <div>
-          <h2 style="font-size:1.25rem;">Mentor yordami</h2>
-          <p style="color:var(--muted); font-size:0.84rem;">Savol bering, bosqichma-bosqich yoki boshqatdan tushuntirishni so‘rang, rasm yuboring.</p>
-        </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:0.78rem;" onclick="quickAsk('BotFather nima va qanday ishlaydi?')">BotFather</button>
-          <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:0.78rem;" onclick="quickAsk('Bosqichma-bosqich tushuntirib ber')">Bosqichma-bosqich</button>
-          <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:0.78rem;" onclick="quickAsk('Boshqatdan tushuntir')">Boshqatdan tushuntir</button>
-        </div>
+      <div style="margin-bottom:12px;">
+        <h2 style="font-size:1.25rem;">Mentor yordami</h2>
+        <p style="color:var(--muted); font-size:0.84rem;">Savolingizni yozing yoki rasm yuboring — mentor javob beradi.</p>
       </div>
 
       <div class="chat-box" id="mentorPageChat"></div>
 
       <form onsubmit="sendMentorPageMsg(event)">
         <div class="field">
-          <label>Rasm yuborish (ixtiyoriy)</label>
+          <label>Rasm yuborish</label>
           <input type="file" id="mentorImgFile" accept="image/*" />
         </div>
         <div style="display:flex; gap:8px;">
@@ -1009,7 +1028,7 @@
     </div>
   </section>
 
-  <!-- 4. MAVZU QO'SHISH BO'LIMI (ALOHIDA BO'LIM, FAYL/HAVOLA/MATNNI O'ZINGIZ KIRITASIZ) -->
+  <!-- 4. MAVZU QO'SHISH BO'LIMI -->
   <section class="wrap" id="page-topic" style="display:none;">
     <div class="card" style="max-width:780px; margin:0 auto;">
       <h2 style="font-size:1.25rem; margin-bottom:4px;">Mavzu qo‘shish</h2>
@@ -1038,17 +1057,17 @@
         </div>
 
         <div class="field">
-          <label>Mavzu matni / topshirig‘i</label>
-          <textarea id="topDesc" placeholder="Mavzu tafsilotini yozing..." required></textarea>
+          <label>Mavzu matni</label>
+          <textarea id="topDesc" placeholder="Mavzu matnini yozing..." required></textarea>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label>Mavzu fayli (siz tanlaysiz)</label>
+            <label>Mavzu fayli</label>
             <input type="file" id="topFile" />
           </div>
           <div class="field">
-            <label>Qo‘shimcha havola (ixtiyoriy)</label>
+            <label>Havola</label>
             <input type="text" id="topLink" placeholder="https://..." />
           </div>
         </div>
@@ -1059,13 +1078,13 @@
     </div>
   </section>
 
-  <!-- 5. ADMIN PANEL (ALOHIDA BO'LIM, FAQAT ADMINDA KO'RINADI) -->
+  <!-- 5. ADMIN PANEL -->
   <section class="wrap" id="page-admin" style="display:none;">
     <div class="card" style="max-width:840px; margin:0 auto;">
       <h2 style="font-size:1.25rem; margin-bottom:14px;">Admin panel</h2>
 
       <form onsubmit="adminAddStudent(event)" style="margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--line);">
-        <h3 style="font-size:1rem; margin-bottom:10px;">1) O‘quvchi qo‘shish (Ism-familiya, raqam, parol, coin, ball, strik)</h3>
+        <h3 style="font-size:1rem; margin-bottom:10px;">1) O‘quvchi qo‘shish</h3>
         <div class="grid-3">
           <div class="field">
             <label>Ism-familiyasi</label>
@@ -1086,7 +1105,7 @@
             <input type="number" id="admStCoins" value="0" min="0" required />
           </div>
           <div class="field">
-            <label>Ball (Points)</label>
+            <label>Ball</label>
             <input type="number" id="admStPoints" value="0" min="0" required />
           </div>
           <div class="field">
@@ -1099,15 +1118,18 @@
       </form>
 
       <div>
-        <h3 style="font-size:1rem; margin-bottom:10px;">2) Frizi (Freeze) berish va boshqarish</h3>
-        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:10px;">
-          Dars bajarilmasa frizi beriladi — kerakli miqdorda frizi bering.
-        </p>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" onclick="giveFreeze(1)">🧊 +1 Frizi berish</button>
-          <button type="button" class="btn btn-outline" onclick="giveFreeze(-1)">-1 Frizi kamaytirish</button>
-          <span class="stat-pill" id="admFreezeVal">Joriy frizi: 0</span>
+        <h3 style="font-size:1rem; margin-bottom:10px;">2) Frizi (Freeze) berish</h3>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label>Frizi nomi</label>
+            <input type="text" id="admFreezeName" value="Kunlik Frizi" />
+          </div>
+          <div class="field">
+            <label>Beriladigan frizi soni</label>
+            <input type="number" id="admFreezeAddVal" value="1" min="1" />
+          </div>
         </div>
+        <button type="button" class="btn btn-primary" onclick="applyFreezeFromAdmin()">Frizi berish</button>
         <div id="admFrMsg" style="margin-top:8px; font-weight:800; color:var(--green);"></div>
       </div>
     </div>
@@ -1126,7 +1148,10 @@
 
   <!-- 7. KURS ICHKI SAHIFASI -->
   <section class="wrap" id="page-course-view" style="display:none;">
-    <button type="button" class="btn btn-outline" onclick="go('home')">← Ortga</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline" onclick="go('home')">← Ortga</button>
+      <button type="button" class="btn btn-primary" id="cvAddTopicBtn" style="display:none;" onclick="go('topic')">+ Mavzu qo‘shish</button>
+    </div>
 
     <div class="course-inner-grid">
       <div>
@@ -1154,10 +1179,6 @@
             </div>
             <div class="prog-bar-line"><div class="prog-bar-fill" id="cvModuleBar" style="width:0%;"></div></div>
           </div>
-
-          <div id="cvFinishedBanner" style="display:none; margin-top:14px; padding:10px 12px; border-radius:12px; background:#f0fdf4; border:1px solid #bbf7d0; color:var(--green); font-weight:800; font-size:0.84rem;">
-            Bo‘ldi, tamom — kursingiz bajarildi!
-          </div>
         </div>
       </div>
 
@@ -1180,6 +1201,20 @@
       <div id="pdStatus" style="margin-top:10px; font-weight:800; color:var(--green);"></div>
     </div>
   </section>
+
+  <!-- KALENDAR VA FRIZI MODALI (QIZIL AYLANA BOSILGANDA) -->
+  <div class="modal-backdrop" id="streakCalendarModal" onclick="if(event.target===this) closeStreakCalendarModal()">
+    <div class="invite-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1rem;">Kalendar va Frizi</strong>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="closeStreakCalendarModal()">✕</button>
+      </div>
+
+      <div class="soft-note-box" id="calUserSummary" style="text-align:left;"></div>
+      <div class="cal-grid-7" id="monthCalendarGrid"></div>
+      <div id="calHistoryList" style="text-align:left; font-size:0.8rem; color:var(--muted); max-height:130px; overflow-y:auto;"></div>
+    </div>
+  </div>
 
   <!-- DO'STNI TAKLIF QILISH MODALI -->
   <div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this) closeInviteModal()">
@@ -1221,16 +1256,21 @@
   </div>
 
   <script>
-    const DB_KEY = "safari_ai_academy_clean_v2";
+    const DB_KEY = "safari_ai_academy_final_v3";
+    // Admin parolini shu yerda o'zingiz xohlagan parolga o'zgartiring:
+    const ADMIN_PASS = "safari2026";
+
     const DEFAULT_STATE = {
       loggedIn: false,
       user: { name: "Aminov Bahrombek", phone: "+998873495030", isAdmin: true },
       coins: 0,
       points: 0,
       freeze: 0,
+      freezeName: "Kunlik Frizi",
       streak: 0,
       bestStreak: 0,
-      activeDays: [],
+      doneDates: [],
+      freezeDates: [],
       invitedCount: 0,
       invitedCoins: 0,
       students: [],
@@ -1250,6 +1290,7 @@
     function save() { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {} }
     function playMp3(file) { try { new Audio(file).play().catch(() => {}); } catch {} }
     function togglePass() { const i = document.getElementById("inPass"); i.type = i.type === "password" ? "text" : "password"; }
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
 
     function setLang(lang) {
       ["uz", "ru", "en"].forEach(x => document.getElementById("l-" + x).classList.toggle("active", x === lang));
@@ -1268,27 +1309,37 @@
       e.preventDefault();
       const phone = document.getElementById("inPhone").value.trim();
       const pass = document.getElementById("inPass").value.trim();
-      if (pass.length < 2) {
+      if (!pass) {
         document.getElementById("loginErr").textContent = "Parolni kiriting.";
         return;
       }
-      const matched = state.students.find(s => s.phone === phone && s.password === pass);
-      if (phone === "+998873495030" || phone === "+998") {
+
+      if (pass === ADMIN_PASS) {
         state.user = { name: "Aminov Bahrombek", phone: phone || "+998873495030", isAdmin: true };
-      } else if (matched) {
-        state.user = { name: matched.name, phone: matched.phone, isAdmin: false };
-      } else {
-        state.user = { name: "O‘quvchi", phone, isAdmin: false };
+        document.getElementById("loginErr").textContent = "";
+        state.loggedIn = true;
+        document.getElementById("inPass").value = "";
+        save(); render(); go("home");
+        return;
       }
-      document.getElementById("loginErr").textContent = "";
-      state.loggedIn = true;
-      document.getElementById("inPass").value = "";
-      save(); render(); go("home");
+
+      const matched = state.students.find(s => s.phone === phone && s.password === pass);
+      if (matched) {
+        state.user = { name: matched.name, phone: matched.phone, isAdmin: false };
+        document.getElementById("loginErr").textContent = "";
+        state.loggedIn = true;
+        document.getElementById("inPass").value = "";
+        save(); render(); go("home");
+        return;
+      }
+
+      document.getElementById("loginErr").textContent = "Telefon raqami yoki parol noto‘g‘ri.";
     }
 
     function logout() {
       state.loggedIn = false;
       closeInviteModal();
+      closeStreakCalendarModal();
       save(); render();
     }
 
@@ -1321,6 +1372,7 @@
         const el = document.getElementById("page-" + p);
         if (el) el.style.display = p === "course-view" ? "block" : "none";
       });
+      document.getElementById("cvAddTopicBtn").style.display = state.user.isAdmin ? "inline-flex" : "none";
       drawCourseView();
     }
 
@@ -1333,12 +1385,11 @@
       document.getElementById("cvCourseBar").style.width = `${pct}%`;
       document.getElementById("cvModulePctText").textContent = `${pct}%`;
       document.getElementById("cvModuleBar").style.width = `${pct}%`;
-      document.getElementById("cvFinishedBanner").style.display = (c.practices.length > 0 && pct === 100) ? "block" : "none";
 
       if (!c.practices.length) {
         document.getElementById("cvPracticesList").innerHTML = `
           <div class="card" style="color:var(--muted);">
-            Bu kursda hali mavzu qo‘shilmagan. "Mavzu qo‘shish" bo‘limidan mavzu qo‘shishingiz mumkin.
+            Bu kursda hali mavzu qo‘shilmagan.
           </div>
         `;
         return;
@@ -1388,8 +1439,8 @@
       }
       if (state.streak < 1) state.streak = 1;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-      const today = new Date().getDate();
-      if (!state.activeDays.includes(today)) state.activeDays.push(today);
+      const td = todayStr();
+      if (!state.doneDates.includes(td)) state.doneDates.push(td);
       save(); render(); drawCourseView();
       document.getElementById("pdStatus").style.color = "var(--green)";
       document.getElementById("pdStatus").textContent = "Mavzu bajarildi!";
@@ -1432,10 +1483,53 @@
       render();
     }
 
-    function giveFreeze(delta) {
-      state.freeze = Math.max(0, Number(state.freeze || 0) + delta);
+    function applyFreezeFromAdmin() {
+      const fName = document.getElementById("admFreezeName").value.trim() || "Frizi";
+      const addVal = Math.max(1, Number(document.getElementById("admFreezeAddVal").value || 1));
+      state.freezeName = fName;
+      state.freeze = Number(state.freeze || 0) + addVal;
+      const td = todayStr();
+      if (!state.freezeDates.some(x => x.date === td && x.name === fName)) {
+        state.freezeDates.push({ date: td, name: fName, count: addVal });
+      }
       save(); render();
-      document.getElementById("admFrMsg").textContent = delta > 0 ? "Frizi berildi!" : "Frizi yangilandi!";
+      document.getElementById("admFrMsg").textContent = `${fName} (${addVal} ta) berildi!`;
+    }
+
+    function openStreakCalendarModal() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthStr = `${year}-${String(month + 1).padStart(2, "0")}`;
+
+      document.getElementById("calUserSummary").innerHTML = `
+        <div><strong>Ismi:</strong> ${esc(state.user.name)}</div>
+        <div><strong>Frizi nomi:</strong> ${esc(state.freezeName)} (Jami: ${state.freeze})</div>
+        <div><strong>Bajarilgan kunlar:</strong> ${state.doneDates.length ? state.doneDates.map(esc).join(", ") : "Hali qayd etilmagan"}</div>
+      `;
+
+      let gridHtml = "";
+      for (let d = 1; d <= daysInMonth; d++) {
+        const full = `${monthStr}-${String(d).padStart(2, "0")}`;
+        const isDone = state.doneDates.includes(full);
+        const isFr = state.freezeDates.some(x => x.date === full);
+        const cls = isDone ? "cal-day-box done" : (isFr ? "cal-day-box freeze" : "cal-day-box");
+        const mark = isDone ? "✓" : (isFr ? "🧊" : "");
+        gridHtml += `<div class="${cls}"><div>${d}</div><div>${mark}</div></div>`;
+      }
+      document.getElementById("monthCalendarGrid").innerHTML = gridHtml;
+
+      const hist = [];
+      state.doneDates.forEach(dt => hist.push(`• ${dt} — Dars bajarildi (${esc(state.user.name)})`));
+      state.freezeDates.forEach(fr => hist.push(`• ${fr.date} — ${esc(fr.name)} berildi (${esc(state.user.name)})`));
+      document.getElementById("calHistoryList").innerHTML = hist.length ? hist.join("<br/>") : "Kalendar yozuvlari hozircha bo‘sh.";
+
+      document.getElementById("streakCalendarModal").style.display = "flex";
+    }
+
+    function closeStreakCalendarModal() {
+      document.getElementById("streakCalendarModal").style.display = "none";
     }
 
     function openInviteModal() {
@@ -1466,75 +1560,17 @@
       document.getElementById("refCopiedText").textContent = "Taklif yuborildi (+1000 coin)!";
     }
 
-    let mentorChat = [{ b: "Salom! Savolingizni yozing — har bir narsani bir chetdan to‘liq tushuntirib beraman." }];
-    let stepMode = false;
-    let reExplainMode = false;
+    let mentorChat = [{ b: "Salom! Savolingizni yozing, javob beraman." }];
 
     function buildMentorAnswer(q) {
       const ql = q.toLowerCase();
-      if (ql.includes("bosqichma-bosqich") || ql.includes("bosqich")) stepMode = true;
-      if (ql.includes("boshqatdan") || ql.includes("qayta")) reExplainMode = true;
-
       if (ql.includes("botfather") || ql.includes("bot fazer") || ql.includes("bot")) {
-        if (reExplainMode) {
-          reExplainMode = false;
-          return [
-            "Boshqatdan sodda qilib tushuntiraman — BotFather nima:",
-            "Tasavvur qiling, BotFather — bu Telegramdagi rasmiy usta. U sizga yangi bot yaratib beradi va u bilan gaplashish uchun maxsus kalit (token) tutqazadi.",
-            "1-bosqich: Telegram qidiruvdan @BotFather ni topib, Start bosing.",
-            "2-bosqich: /newbot yozing va botga nom bering.",
-            "3-bosqich: Bot tugashi 'bot' bilan tugaydigan username yozing.",
-            "4-bosqich: Chiqqan tokenni olib, botingizni boshqaring."
-          ].join("\n");
-        }
-        if (stepMode) {
-          stepMode = false;
-          return [
-            "BotFather ishlashini bosqichma-bosqich ko‘rib chiqamiz:",
-            "1-bosqich: Telegramda @BotFather ni oching va /newbot buyrug‘ini yuboring.",
-            "2-bosqich: Botning ko‘rinadigan nomini (masalan: Safari Bot) kiriting.",
-            "3-bosqich: Botning foydalanuvchi nomini (masalan: safari_test_bot) kiriting.",
-            "4-bosqich: Berilgan HTTP API tokenni nusxalab oling va loyihangizga ulang."
-          ].join("\n");
-        }
-        return [
-          "BotFather — Telegramda yangi bot yaratish va sozlash uchun ishlatiladigan rasmiy bot.",
-          "U orqali yangi bot ochasiz, unga nom va username berasiz, shuningdek API token olasiz.",
-          "Agar bosqichma-bosqich yoki boshqatdan tushuntirib berishni xohlasangiz, yozing — darhol tushuntirib beraman."
-        ].join("\n");
+        return "BotFather — Telegramda yangi bot yaratish va sozlash uchun ishlatiladigan rasmiy bot. U orqali botga nom va username berasiz hamda API token olasiz.";
       }
-
-      if (stepMode) {
-        stepMode = false;
-        return [
-          `"${q}" bo‘yicha bosqichma-bosqich tushuntirish:`,
-          "1-bosqich: Avval asosiy vazifa va kerakli natijani aniq belgilab oling.",
-          "2-bosqich: Ishni kichik qismlarga bo‘lib, birinchi qadamdan boshlang.",
-          "3-bosqich: Har bir qadamni amalda tekshirib, keyingi bosqichga o‘ting.",
-          "4-bosqich: Yakuniy natijani ko‘rib, xato yoki kamchilik bo‘lsa tuzating."
-        ].join("\n");
+      if (ql.includes("sun'iy intellekt") || ql.includes("suniy intellekt") || ql.includes("ai")) {
+        return "Sun’iy intellekt — matn, rasm va vazifalar bilan ishlashda yordam beradigan texnologiya. Aniq savol yoki vazifa bersangiz, foydali natija chiqaradi.";
       }
-
-      if (reExplainMode) {
-        reExplainMode = false;
-        return [
-          `"${q}" ni boshqatdan, yana ham tushunarli qilib aytib beraman:`,
-          "Asosiy g‘oya shuki, mavzuni murakkab so‘zlarsiz, ketma-ket amaliyot bilan o‘rganish eng oson yo‘l.",
-          "Avval nimani qilmoqchi ekaningizni aniqlang, keyin ketma-ket bajaring. Qaysi joyi yana noaniq bo‘lsa, aniq yozsangiz qayta tushuntiraman."
-        ].join("\n");
-      }
-
-      return [
-        `"${q}" yuzasidan to‘liq tushuntirish:`,
-        "1. Avval bu mavzuning asosiy maqsadi nima ekanini bilib olish kerak.",
-        "2. Keyin amaliyotni bosqichma-bosqich bajarib, natijasini tekshirish lozim.",
-        "3. Agar bosqichma-bosqich yoki boshqatdan tushuntirish kerak bo‘lsa, shuni yozing — bir chetdan batafsil aytib beraman."
-      ].join("\n");
-    }
-
-    function quickAsk(text) {
-      document.getElementById("mentorPageInput").value = text;
-      sendMentorPageMsg(new Event("submit"));
+      return `"${q}" bo‘yicha javob: bu masalani avval asosiy qismiga qarang, keyin amaliyotda sinab ko‘ring. Yana qanday savolingiz bor?`;
     }
 
     function sendMentorPageMsg(e) {
@@ -1545,8 +1581,8 @@
       if (!q) return;
 
       const file = fileInp.files && fileInp.files[0] ? fileInp.files[0] : null;
-      const pushMessage = (imgDataUrl) => {
-        mentorChat.push({ u: q, img: imgDataUrl || "" });
+      const pushMsg = (imgUrl) => {
+        mentorChat.push({ u: q, img: imgUrl || "" });
         mentorChat.push({ b: buildMentorAnswer(q) });
         inp.value = "";
         fileInp.value = "";
@@ -1554,11 +1590,11 @@
       };
 
       if (file) {
-        const reader = new FileReader();
-        reader.onload = () => pushMessage(reader.result);
-        reader.readAsDataURL(file);
+        const r = new FileReader();
+        r.onload = () => pushMsg(r.result);
+        r.readAsDataURL(file);
       } else {
-        pushMessage("");
+        pushMsg("");
       }
     }
 
@@ -1614,7 +1650,6 @@
       document.getElementById("homeSalom").textContent = `Salom, ${state.user.name}`;
       document.getElementById("freezeStatusPill").textContent = `🧊 Frizi: ${state.freeze}`;
       document.getElementById("freezeCountNum").textContent = state.freeze;
-      document.getElementById("admFreezeVal").textContent = `Joriy frizi: ${state.freeze}`;
 
       const tgPct = coursePct("tg"), aiPct = coursePct("ai");
       const tgDone = tgPct === 100 && state.courses.tg.practices.length > 0;
@@ -1631,17 +1666,16 @@
         : "Bugungi darslar bajarildi!";
       document.getElementById("reminderText").textContent = pendingCount > 0
         ? "⏰ Kunlik eslatma: Bugungi Telegram Bot va Sun’iy Intellekt darslarini bajaring. Bajarmasangiz frizi beriladi."
-        : "✓ Bugungi darslar bajarildi. Har kuni davom eting!";
+        : "✓ Bugungi darslar bajarildi.";
 
       document.getElementById("ringStreakNum").textContent = state.streak;
       document.getElementById("bestStreakNum").textContent = state.bestStreak;
-      document.getElementById("challengeDaysPill").textContent = `${state.activeDays.length}/31`;
+      document.getElementById("challengeDaysPill").textContent = `${state.doneDates.length}/31`;
       drawRingDays();
 
       document.getElementById("invCount").textContent = `${state.invitedCount} ta`;
       document.getElementById("invCoins").textContent = `${state.invitedCoins}`;
 
-      // Leaderboard: faqat qo'shilgan o'quvchilar + o'zingiz
       const lbPeople = [
         { name: state.user.name, coins: state.coins, points: state.points, isMe: true },
         ...state.students.map(s => ({ name: s.name, coins: s.coins, points: s.points, isMe: false }))
