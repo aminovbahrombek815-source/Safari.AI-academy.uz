@@ -211,7 +211,6 @@
       border: 1px solid var(--line);
     }
 
-    /* Kirish */
     .login-top-bar {
       max-width: 980px;
       margin: 14px auto 0;
@@ -316,7 +315,6 @@
       font-size: 1rem;
     }
 
-    /* Bosh sahifa */
     .dash-grid {
       display: grid;
       grid-template-columns: 1.68fr 0.92fr;
@@ -358,7 +356,6 @@
       flex-wrap: wrap;
     }
 
-    /* Yuqorida "Mening kurslarim" qator-qator (3 ta: Sun'iy Intellekt, Telegram Bot, 3-kurs Tez kunda) */
     .my-courses-row-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -399,7 +396,6 @@
       display: block;
     }
 
-    /* "Bugun bajarishingiz kerak" — PASTMA-PAST uzun qilib */
     .due-vertical-list {
       display: flex;
       flex-direction: column;
@@ -590,7 +586,6 @@
       text-align: center;
     }
 
-    /* Kurs ichki sahifa */
     .course-inner-grid {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -641,7 +636,6 @@
 
     .practice-item-row:hover { border-color: var(--accent); }
 
-    /* Modallar */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -945,7 +939,6 @@
           <span class="stat-pill" style="background:#ffffff; border-color:#fcd34d; color:#92400e;" id="freezeStatusPill">🧊 Freeze: 0</span>
         </div>
 
-        <!-- YUQORIDA: MENING KURSLARIM (3 ta qator-qator: Sun'iy Intellekt, Telegram Bot, 3-kurs Tez kunda) -->
         <div>
           <div style="font-weight:800; font-size:0.98rem; margin-bottom:10px;">Mening kurslarim</div>
           <div class="my-courses-row-3">
@@ -975,7 +968,6 @@
           </div>
         </div>
 
-        <!-- PASTMA-PAST UZUN QILIB: BUGUN BAJARISHINGIZ KERAK (Sun'iy Intellekt, keyin Telegram Bot) -->
         <div>
           <div style="font-weight:800; font-size:0.98rem; margin-bottom:10px;">Bugun bajarishingiz kerak</div>
           <div class="due-vertical-list">
@@ -1005,7 +997,6 @@
           </div>
         </div>
 
-        <!-- TEZ KUNDA -->
         <div>
           <div style="font-weight:800; font-size:0.98rem; margin-bottom:10px;">Tez kunda</div>
           <div class="soon-showcase">
@@ -1135,7 +1126,7 @@
     </div>
   </section>
 
-  <!-- 4. MAVZU QO'SHISH BO'LIMI (FAQAT ADMINDA KO'RINADI) -->
+  <!-- 4. MAVZU QO'SHISH BO'LIMI -->
   <section class="wrap" id="page-topic" style="display:none;">
     <div class="card" style="max-width:780px; margin:0 auto;">
       <h2 style="font-size:1.25rem; margin-bottom:4px;">Mavzu qo‘shish</h2>
@@ -1193,7 +1184,7 @@
     </div>
   </section>
 
-  <!-- 5. ADMIN PANEL (FAQAT ADMINDA KO'RINADI; QO'SHILGAN ODAMLAR ISMI, RAQAMI, PAROLI SHU YERDA TURADI) -->
+  <!-- 5. ADMIN PANEL -->
   <section class="wrap" id="page-admin" style="display:none;">
     <div class="card" style="max-width:920px; margin:0 auto;">
       <h2 style="font-size:1.25rem; margin-bottom:14px;">Admin panel</h2>
@@ -1255,7 +1246,7 @@
     </div>
   </section>
 
-  <!-- 6. LEADERBOARD (PAROLLAR KO'RINMAYDI; O'RIN, ISM, COIN, POINTS, FREEZE, STREAK KO'RINADI) -->
+  <!-- 6. LEADERBOARD -->
   <section class="wrap" id="page-leaderboard" style="display:none;">
     <div class="card">
       <h2 style="font-size:1.25rem; margin-bottom:4px;">Leaderboard</h2>
@@ -1400,11 +1391,12 @@
   </div>
 
   <script>
-    const DB_KEY = "safari_ai_academy_final_v5";
+    const DB_KEY = "safari_ai_academy_final_v6";
 
-    // O'ZINGIZNING ADMIN RAQAMINGIZ VA PAROLINGIZNI SHU YERGA YOZING:
+    // MUHIM: Shu ikki qatorga o'zingizning telefon raqamingiz va o'zingizning parolingizni yozing!
+    // Masalan: const ADMIN_PHONE = "+998901234567"; const ADMIN_PASS = "sening_paroling";
     const ADMIN_PHONE = "+998873495030";
-    const ADMIN_PASS  = "admin123";
+    const ADMIN_PASS  = "CHANGE_THIS_TO_YOUR_PASSWORD";
 
     const DEFAULT_STATE = {
       loggedIn: false,
@@ -1839,7 +1831,6 @@
       document.getElementById("invCount").textContent = `${state.invitedCount} ta`;
       document.getElementById("invCoins").textContent = `${state.invitedCoins}`;
 
-      // Admin paneldagi qo'shilgan o'quvchilar jadvali (ism, raqam, parol)
       if (!state.students.length) {
         document.getElementById("admStudentsTableWrap").innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">Hali o‘quvchi qo‘shilmagan.</div>`;
       } else {
@@ -1867,7 +1858,6 @@
         `;
       }
 
-      // Leaderboard: faqat o'rin, ism, coin, points, freeze, streak (parollar yo'q)
       const lbPeople = [
         { name: state.user.name, coins: state.coins, points: state.points, freeze: state.freeze, streak: state.streak, isMe: true },
         ...state.students.map(s => ({
