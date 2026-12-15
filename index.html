@@ -891,12 +891,12 @@
       <form onsubmit="doLogin(event)">
         <div class="field">
           <label id="lblPhone">Telefon raqami</label>
-          <input type="tel" id="inPhone" value="+998873495030" required />
+          <input type="tel" id="inPhone" placeholder="+998..." autocomplete="off" required />
         </div>
         <div class="field">
           <label id="lblPass">Parol</label>
           <div class="pass-wrap">
-            <input type="password" id="inPass" placeholder="Parolni kiriting" required />
+            <input type="password" id="inPass" placeholder="Parolni kiriting" autocomplete="off" required />
             <button type="button" class="eye-btn" onclick="togglePass()">👁</button>
           </div>
         </div>
@@ -1391,7 +1391,7 @@
   </div>
 
   <script>
-    const DB_KEY = "safari_ai_academy_final_v8";
+    const DB_KEY = "safari_ai_academy_final_v9";
 
     const ADMIN_PHONE = "+998873495030";
     const ADMIN_PASS  = "2026";
@@ -1454,6 +1454,7 @@
         state.user = { name: "Aminov Bahrombek", phone: ADMIN_PHONE, isAdmin: true };
         document.getElementById("loginErr").textContent = "";
         state.loggedIn = true;
+        document.getElementById("inPhone").value = "";
         document.getElementById("inPass").value = "";
         save(); render(); go("home");
         return;
@@ -1464,6 +1465,7 @@
         state.user = { name: matched.name, phone: matched.phone, isAdmin: false };
         document.getElementById("loginErr").textContent = "";
         state.loggedIn = true;
+        document.getElementById("inPhone").value = "";
         document.getElementById("inPass").value = "";
         save(); render(); go("home");
         return;
@@ -1474,6 +1476,8 @@
 
     function logout() {
       state.loggedIn = false;
+      document.getElementById("inPhone").value = "";
+      document.getElementById("inPass").value = "";
       closeInviteModal();
       closeStreakCalendarModal();
       save(); render();
