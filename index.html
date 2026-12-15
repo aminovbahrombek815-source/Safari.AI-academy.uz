@@ -891,7 +891,7 @@
       <form onsubmit="doLogin(event)">
         <div class="field">
           <label id="lblPhone">Telefon raqami</label>
-          <input type="tel" id="inPhone" value="+998" required />
+          <input type="tel" id="inPhone" value="+998873495030" required />
         </div>
         <div class="field">
           <label id="lblPass">Parol</label>
@@ -1391,11 +1391,14 @@
   </div>
 
   <script>
-    const DB_KEY = "safari_ai_academy_final_v7";
+    const DB_KEY = "safari_ai_academy_final_v8";
 
-    // Shu ikki qatorga o'zingizning telefon raqamingiz va o'zingiz qo'ygan parolni yozing:
     const ADMIN_PHONE = "+998873495030";
     const ADMIN_PASS  = "2026";
+
+    function normPhone(p) {
+      return String(p || "").replace(/[^\d+]/g, "");
+    }
 
     const DEFAULT_STATE = {
       loggedIn: false,
@@ -1444,10 +1447,10 @@
 
     function doLogin(e) {
       e.preventDefault();
-      const phone = document.getElementById("inPhone").value.trim();
+      const phone = normPhone(document.getElementById("inPhone").value);
       const pass = document.getElementById("inPass").value.trim();
 
-      if (phone === ADMIN_PHONE && pass === ADMIN_PASS) {
+      if (phone === normPhone(ADMIN_PHONE) && pass === ADMIN_PASS) {
         state.user = { name: "Aminov Bahrombek", phone: ADMIN_PHONE, isAdmin: true };
         document.getElementById("loginErr").textContent = "";
         state.loggedIn = true;
@@ -1456,7 +1459,7 @@
         return;
       }
 
-      const matched = state.students.find(s => s.phone === phone && s.password === pass);
+      const matched = state.students.find(s => normPhone(s.phone) === phone && s.password === pass);
       if (matched) {
         state.user = { name: matched.name, phone: matched.phone, isAdmin: false };
         document.getElementById("loginErr").textContent = "";
@@ -1606,7 +1609,7 @@
     function adminAddStudent(e) {
       e.preventDefault();
       const name = document.getElementById("admStName").value.trim();
-      const phone = document.getElementById("admStPhone").value.trim();
+      const phone = normPhone(document.getElementById("admStPhone").value);
       const password = document.getElementById("admStPass").value.trim();
       const coins = Number(document.getElementById("admStCoins").value || 0);
       const points = Number(document.getElementById("admStPoints").value || 0);
